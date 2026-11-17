@@ -148,13 +148,22 @@ def _is_cdi_tracker(asset: Asset) -> bool:
 # (chart, KPIs, /returns) into a single computation per cache window.
 # Mutations that should drop entries (asset edit, transaction insert,
 # dividend sync) call invalidate_ts_cache() to bust the cache.
+#
+# The snapshot version stamp is part of the VALUE, not the key. It used
+# to be part of the key, which leaked: the stamp is MAX(computed_at) and
+# every price refresh drops today's snapshot row, so the next read
+# rebuilt it with a fresh timestamp and every previously-cached entry
+# became an orphan no lookup could ever reach again. Nothing evicts on
+# expiry — the TTL is only consulted on read — so those orphans accrued
+# for the life of the process (~6 MB per version × ~23 versions a day).
+# Keeping the key stable and validating the version on read bounds the
+# dict by the number of distinct query shapes instead of by uptime.
 _TS_CACHE_TTL_S = 600.0  # 10 min
-_ts_cache: dict[tuple, tuple[float, list]] = {}
+_ts_cache: dict[tuple, tuple[float, Optional[str], list]] = {}
 
 
 def _ts_cache_key(user_id, months, since_start, asset_ids, asset_classes,
-                  group_ids, granularity, date_from, date_to,
-                  snapshot_version=None) -> tuple:
+                  group_ids, granularity, date_from, date_to) -> tuple:
     return (
         str(user_id),
         months,
@@ -165,7 +174,6 @@ def _ts_cache_key(user_id, months, since_start, asset_ids, asset_classes,
         granularity,
         date_from.isoformat() if date_from else None,
         date_to.isoformat() if date_to else None,
-        snapshot_version,
     )
 
 
@@ -448,17 +456,19 @@ async def get_timeseries(session: AsyncSession, user: User,
     snapshot_version = await get_snapshot_version(session, user.id)
 
     # Cache lookup before any further DB work. Same (user, filters,
-    # window, snapshot version) hit within the TTL gets the previous
-    # walk's result instantly.
+    # window) hit within the TTL gets the previous walk's result
+    # instantly, provided the snapshots have not been rebuilt since —
+    # a stale stamp falls through and overwrites this very entry.
     cache_key = _ts_cache_key(
         user.id, months, since_start, asset_ids, asset_classes,
         group_ids, granularity, date_from, date_to,
-        snapshot_version,
     )
     now_mono = _time.monotonic()
     cached = _ts_cache.get(cache_key)
-    if cached is not None and cached[0] > now_mono:
-        return cached[1]
+    if (cached is not None
+            and cached[0] > now_mono
+            and cached[1] == snapshot_version):
+        return cached[2]
 
     # Materialized-snapshot fast path. Only the "no-filter" view is
     # cached on disk; filtered queries fall through to the live walk.
@@ -470,7 +480,8 @@ async def get_timeseries(session: AsyncSession, user: User,
             date_from, date_to,
         )
         if served is not None:
-            _ts_cache[cache_key] = (now_mono + _TS_CACHE_TTL_S, served)
+            _ts_cache[cache_key] = (
+                now_mono + _TS_CACHE_TTL_S, snapshot_version, served)
             return served
 
     result = await _compute_timeseries_uncached(
@@ -480,7 +491,8 @@ async def get_timeseries(session: AsyncSession, user: User,
         group_ids=group_ids, granularity=granularity,
         date_from=date_from, date_to=date_to,
     )
-    _ts_cache[cache_key] = (now_mono + _TS_CACHE_TTL_S, result)
+    _ts_cache[cache_key] = (now_mono + _TS_CACHE_TTL_S, snapshot_version,
+                            result)
     return result
 
 

@@ -68,7 +68,7 @@ async def get_timeseries(
     asset_ids: Optional[str] = Query(None, description="Comma-separated asset UUIDs"),
     asset_classes: Optional[str] = Query(None, description="Comma-separated class codes"),
     group_ids: Optional[str] = Query(None, description="Comma-separated AssetGroup UUIDs"),
-    granularity: str = Query("monthly", regex="^(monthly|daily)$"),
+    granularity: str = Query("monthly", pattern="^(monthly|daily)$"),
     date_from: Optional[date] = Query(None, description="ISO date — start of custom range"),
     date_to: Optional[date] = Query(None, description="ISO date — end of custom range"),
     session: AsyncSession = Depends(get_async_session),
@@ -92,7 +92,7 @@ async def get_asset_timeseries(
     asset_id: uuid.UUID,
     months: int = Query(12, ge=1, le=240),
     since_start: bool = Query(False),
-    granularity: str = Query("daily", regex="^(monthly|daily)$"),
+    granularity: str = Query("daily", pattern="^(monthly|daily)$"),
     session: AsyncSession = Depends(get_async_session),
     user: User = Depends(current_active_user),
 ):
@@ -108,7 +108,7 @@ async def get_asset_timeseries(
 async def get_twr_by_asset(
     months: int = Query(12, ge=1, le=240),
     since_start: bool = Query(False),
-    granularity: str = Query("daily", regex="^(monthly|daily)$"),
+    granularity: str = Query("daily", pattern="^(monthly|daily)$"),
     session: AsyncSession = Depends(get_async_session),
     user: User = Depends(current_active_user),
 ):

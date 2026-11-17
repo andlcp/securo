@@ -46,9 +46,13 @@ _WINDOWS: list[dict] = [
 
 
 def _make_session_maker():
+    """Return (engine, session_maker). The caller owns the engine and must
+    dispose it — same contract as the Celery task modules. The loop below
+    builds one for its whole lifetime; building one per pass (every 9 min)
+    and never disposing it leaked a connection pool each time."""
     settings = get_settings()
     engine = create_async_engine(settings.database_url)
-    return async_sessionmaker(engine, expire_on_commit=False)
+    return engine, async_sessionmaker(engine, expire_on_commit=False)
 
 
 async def _warm_user(session, user: User) -> None:
@@ -67,9 +71,8 @@ async def _warm_user(session, user: User) -> None:
         await asyncio.sleep(0.05)
 
 
-async def _warm_once() -> None:
+async def _warm_once(Session) -> None:
     """One pass through every user that has at least one asset."""
-    Session = _make_session_maker()
     async with Session() as session:
         # Load only users with assets — no point warming an empty portfolio.
         # SELECT DISTINCT on User row fails because User has a JSON column;
@@ -104,14 +107,19 @@ async def periodic_warm_loop() -> None:
     """
     # Small initial delay so the first warm doesn't fight startup.
     await asyncio.sleep(5)
-    while True:
-        try:
-            await _warm_once()
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            logger.exception("periodic_warm_loop iteration failed")
-        try:
-            await asyncio.sleep(_WARM_INTERVAL_S)
-        except asyncio.CancelledError:
-            raise
+    # One engine for the life of the loop, disposed on cancellation.
+    engine, Session = _make_session_maker()
+    try:
+        while True:
+            try:
+                await _warm_once(Session)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                logger.exception("periodic_warm_loop iteration failed")
+            try:
+                await asyncio.sleep(_WARM_INTERVAL_S)
+            except asyncio.CancelledError:
+                raise
+    finally:
+        await engine.dispose()

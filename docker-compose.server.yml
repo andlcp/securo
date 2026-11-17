@@ -54,6 +54,13 @@ services:
   backend:
     <<: *backend-base
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    # Rede de seguranca: o VPS tem 3,7 GB e e compartilhado com outros
+    # nove dominios. Em 16/11/2026 este container cresceu ate 1,8 GB em
+    # 11 dias e levou a maquina a thrashing. Os vazamentos que causavam
+    # isso foram corrigidos; o teto garante que, se voltar a acontecer,
+    # morre so o backend em vez de derrubar o host inteiro.
+    # Baseline apos reinicio: ~200 MB.
+    mem_limit: 768m
 
   frontend:
     build:
