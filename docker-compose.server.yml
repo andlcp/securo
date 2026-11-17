@@ -27,6 +27,11 @@ x-backend-base: &backend-base
 services:
   redis:
     image: redis:7-alpine
+    # Sem isto o redis nao volta depois de um reboot do host, e o
+    # backend sobe sem fila. Estava aplicado a mao no servidor desde
+    # 23/10/2026 e travava o `git pull` de todo deploy; versionado aqui
+    # para parar de ser divergencia local.
+    restart: unless-stopped
     healthcheck:
       test: [ "CMD", "redis-cli", "ping" ]
       interval: 5s
@@ -39,6 +44,8 @@ services:
     # 046 even though we run with AGENTS_ENABLED=false (the migration
     # still has to land so the schema stays in sync with upstream).
     image: pgvector/pgvector:pg16
+    # Mesmo motivo do redis: o banco precisa voltar sozinho no reboot.
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
