@@ -76,7 +76,8 @@ remove_constraint group_members unique(group_id,name)
 remove_constraint transaction_splits unique(transaction_id,group_member_id)
 
 # Columns NOT NULL in the model but nullable in the database.
-modify_nullable asset_transactions.created_at
+# FORK: removida, nao aparece com o modelo de asset_transactions do fork:
+# modify_nullable asset_transactions.created_at
 modify_nullable budgets.created_at
 modify_nullable fx_rates.created_at
 modify_nullable goals.created_at
@@ -89,3 +90,23 @@ modify_nullable transaction_category_lines.created_at
 modify_type agent_knowledge_chunks.embedding
 modify_type transactions.notes
 modify_type transactions.raw_data
+
+# FORK: diferencas proprias do fork, medidas em 20/12/2026 depois do merge da
+# v0.27.0. Nenhuma e "modelo declara o que a migration nao cria" (o tipo que
+# quebra em producao); todas sao o banco ter algo que o modelo do fork nao
+# declara.
+#
+# O ledger do fork fica na versao do fork, mas as migrations do upstream que
+# rodam sobre `asset_transactions` continuam valendo (114, 119, 135), para as
+# proximas se aplicarem sem ajuste:
+modify_type asset_transactions.price
+modify_type asset_transactions.source
+remove_column asset_transactions.source_currency
+remove_column asset_transactions.source_price
+# Indices e a unicidade de valor por dia que migrations do fork criam e os
+# modelos nao declaram (anteriores ao merge):
+remove_constraint asset_values unique(asset_id,date)
+remove_index asset_transactions ix_asset_transactions_asset_date
+remove_index asset_transactions ix_asset_transactions_user_date
+remove_index assets ix_assets_user_class
+remove_index portfolio_snapshots ix_portfolio_snapshots_user_month
