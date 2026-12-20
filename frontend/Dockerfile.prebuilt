@@ -10,13 +10,28 @@
 # bate com o commit em HEAD; qualquer divergência cai no Dockerfile
 # normal, que compila no servidor. Assim nunca servimos bundle velho por
 # esquecimento.
-FROM nginx:alpine
+#
+# Daqui para baixo e o estagio final do frontend/Dockerfile do upstream, linha
+# a linha, trocando so a origem do dist. Os dois tem de andar juntos: o
+# default.conf.template usa PROXY_HOST, NGINX_RESOLVER, NGINX_CLIENT_MAX_BODY_SIZE,
+# PORT e PROXY_SSL_VERIFY, e sem os ENV e os scripts abaixo o nginx sobe com
+# variaveis sem substituir. Depois de cada merge do upstream, comparar.
+FROM nginxinc/nginx-unprivileged:alpine
+
+ENV PROXY_HOST=\$host
 
 COPY dist /usr/share/nginx/html
-# O upstream trocou o nginx.conf estatico por um template: o entrypoint do
-# nginx:alpine roda envsubst sobre /etc/nginx/templates/*.template e escreve
-# em conf.d/. E de la que sai ${BACKEND_URL}, definido no compose.
+# O entrypoint da imagem roda envsubst sobre /etc/nginx/templates/*.template e
+# escreve em conf.d/. E de la que sai ${BACKEND_URL}, definido no compose.
 COPY default.conf.template /etc/nginx/templates/default.conf.template
+
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
+ENV NGINX_CLIENT_MAX_BODY_SIZE=30m
+COPY --chmod=755 docker-entrypoint.d/19-resolver.envsh /docker-entrypoint.d/
+COPY --chmod=755 docker-entrypoint.d/19-client-max-body-size.envsh /docker-entrypoint.d/
+
+ENV PORT=8080
+ENV PROXY_SSL_VERIFY=off
 
 # O template escuta em 8080 (nao mais 80). Quem fala com este container e o
 # festo-caddy, por nome, entao o Caddyfile aponta para :8080.
