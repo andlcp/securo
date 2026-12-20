@@ -1036,6 +1036,22 @@ async def update_asset(
     ):
         await _apply_price_to_asset(session, asset, Decimal(str(asset.last_price)))
 
+    # FORK: portado do update_asset do upstream (v0.27.0). So imovel ou veiculo
+    # garante um emprestimo (accounts.secured_asset_id); o ativo que muda para
+    # outro tipo solta os emprestimos, senao a conta fica presa a um vinculo
+    # que a validacao de account_service recusa.
+    if "type" in update_data:
+        from sqlalchemy import update as sa_update
+        from app.models.account import Account
+        from app.models.asset import LOAN_COLLATERAL_TYPES
+
+        if asset.type not in LOAN_COLLATERAL_TYPES:
+            await session.execute(
+                sa_update(Account)
+                .where(Account.secured_asset_id == asset.id)
+                .values(secured_asset_id=None)
+            )
+
     await session.commit()
     await session.refresh(asset)
 

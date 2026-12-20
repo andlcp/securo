@@ -167,6 +167,15 @@ class AssetRead(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+    # FORK: `is_sold` do AssetRead do upstream (v0.27.0), como propriedade para
+    # nao entrar no JSON da API do fork. O first look dos agentes
+    # (app/agents/services/first_look_service.py) le `a.is_sold`.
+    @property
+    def is_sold(self) -> bool:
+        from app.core.app_clock import app_today
+
+        return self.sell_date is not None and self.sell_date <= app_today()
+
 
 # ---------- AssetTransaction schemas ----------
 

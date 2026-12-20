@@ -903,6 +903,8 @@ _FORK_ESPERADAS, collect_ignore = _fork_expected_failures()
 
 def pytest_collection_modifyitems(config, items):
     for item in items:
-        motivo = _FORK_ESPERADAS.get(item.nodeid.split("[")[0])
+        # Com colchetes a entrada vale para uma parametrizacao so; sem eles,
+        # para todas.
+        motivo = _FORK_ESPERADAS.get(item.nodeid) or _FORK_ESPERADAS.get(item.nodeid.split("[")[0])
         if motivo:
             item.add_marker(pytest.mark.xfail(reason=f"fork: {motivo}", strict=False))

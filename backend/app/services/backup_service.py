@@ -516,8 +516,20 @@ def _serialize_value(value: Any) -> Any:
     return value
 
 
+# FORK: `assets.logo_data` e o cache binario do favicon, declarado com
+# deferred(): le-lo aqui dispara um lazy-load fora do greenlet (500 no export)
+# e bytes nao cabem no JSON. O cache sai do backup junto com a marca
+# `logo_content_type` ("ja tenho o blob"); `logo_url` fica e o icone e buscado
+# de novo na proxima atualizacao do ativo.
+_FORK_CACHE_COLUMNS = {"logo_data", "logo_content_type"}
+
+
 def _serialize_model(obj: Any) -> dict[str, Any]:
-    data = {col.key: _serialize_value(getattr(obj, col.key)) for col in obj.__table__.columns}
+    data = {
+        col.key: _serialize_value(getattr(obj, col.key))
+        for col in obj.__table__.columns
+        if col.key not in _FORK_CACHE_COLUMNS
+    }
     # Bank provider links point at non-exported credential-bearing rows. Do not
     # carry those identifiers in backup files; restored records reconnect only
     # through an explicit fresh bank connection.
