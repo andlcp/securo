@@ -868,3 +868,41 @@ def _reset_provider_registry():
     yield
     _PROVIDERS.clear()
     _PROVIDERS.update(original)
+
+
+# ---------------------------------------------------------------------------
+# FORK: falhas esperadas por decisao.
+#
+# A suite do upstream traz centenas de testes para o ledger de ativos deles, a
+# aba Performance e o sync de holdings, que o fork decidiu nao ter. Deixa-los
+# falhar esconderia, no meio de 500 linhas vermelhas, a falha que importa.
+# `fork_expected_failures.txt` lista esses testes com o motivo: cada um vira
+# falha esperada (xfail), e os arquivos que nem importam saem da coleta.
+# ---------------------------------------------------------------------------
+def _fork_expected_failures() -> tuple[dict[str, str], list[str]]:
+    from pathlib import Path
+
+    esperadas: dict[str, str] = {}
+    ignorados: list[str] = []
+    motivo = ""
+    lista = Path(__file__).with_name("fork_expected_failures.txt")
+    for linha in lista.read_text(encoding="utf-8").splitlines():
+        linha = linha.strip()
+        if linha.startswith("## "):
+            motivo = linha[3:]
+        elif linha and not linha.startswith("#"):
+            if "::" in linha:
+                esperadas[linha] = motivo
+            else:
+                ignorados.append(linha.removeprefix("tests/"))
+    return esperadas, ignorados
+
+
+_FORK_ESPERADAS, collect_ignore = _fork_expected_failures()
+
+
+def pytest_collection_modifyitems(config, items):
+    for item in items:
+        motivo = _FORK_ESPERADAS.get(item.nodeid.split("[")[0])
+        if motivo:
+            item.add_marker(pytest.mark.xfail(reason=f"fork: {motivo}", strict=False))

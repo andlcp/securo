@@ -391,6 +391,9 @@ EXCLUDED_WORKSPACE_TABLES: dict[str, str] = {
     "notification_deliveries": "messages already sent, or about to be, about this instance's state",
     "recurring_detection_states": "when the recurring detection last ran; the next run starts it again",
     "recurring_dismissals": "detected recurring patterns a person deleted; at worst one is detected again and deleted once more",
+    # FORK: as duas tabelas de snapshot do motor de rentabilidade do fork.
+    "portfolio_daily_snapshots": "serie diaria de rentabilidade derivada dos lancamentos e valores; reconstruida na proxima leitura",
+    "portfolio_snapshots": "snapshots mensais importados do pipeline offline do fork (twr_full.csv); reimportaveis",
 }
 
 
@@ -1561,7 +1564,9 @@ def _prepare_model_data(
         # The archive decides whether status was already read by then, so take it
         # from the row once more, after every column has been visited.
         data["status"] = _deserialize_column(columns["status"], row["status"])
-    if model is AssetTransaction:
+    # FORK: o ledger do fork nao tem `legacy_quantity_precision` (coluna do
+    # ledger do upstream); sem a guarda a restauracao falha ao montar a linha.
+    if model is AssetTransaction and hasattr(AssetTransaction, "legacy_quantity_precision"):
         # Pre-migration backups contain the same six-decimal ledger as the DB.
         data.setdefault("legacy_quantity_precision", True)
     if model is Transaction and "amount_account" not in row:
