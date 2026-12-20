@@ -2,7 +2,9 @@ import uuid
 from decimal import Decimal
 from typing import Optional
 
+from fastapi import HTTPException, status
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -13,8 +15,23 @@ from app.models.bank_connection import BankConnection
 from app.models.user import User
 from app.schemas.asset_group import AssetGroupCreate, AssetGroupRead, AssetGroupUpdate
 from app.services.fx_rate_service import convert, get_rate
+from app.services.ordering import place_in_order
 
 
+async def ensure_group_in_workspace(
+    session: AsyncSession, group_id: Optional[uuid.UUID], workspace_id: uuid.UUID
+) -> None:
+    """Reject a wallet outside the workspace, while allowing ungrouped assets."""
+    if group_id is None:
+        return
+    group = await session.get(AssetGroup, group_id)
+    if group is None or group.workspace_id != workspace_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+
+
+# FORK: versao do fork. A do upstream so conta valores ate hoje e exclui os
+# de origem "history"; adotar isso muda o valor exibido e fica para depois do
+# merge (decisao D3).
 async def _latest_value_amount(session: AsyncSession, asset_id: uuid.UUID) -> Optional[Decimal]:
     """Return the most recent AssetValue.amount for an asset, or None."""
     row = await session.execute(
@@ -52,6 +69,9 @@ def _group_to_read(
     )
 
 
+# FORK: versao do fork, mais o filtro de workspace do upstream (a86d1dbe). A
+# do upstream usa `asset_service.held_on` e `convert_or_none`, que pertencem
+# ao lado deles de asset_service e mudam o numero (decisao D3).
 async def _rollup(
     session: AsyncSession, group: AssetGroup, primary_currency: str
 ) -> tuple[int, Decimal, Decimal]:
@@ -70,6 +90,7 @@ async def _rollup(
     assets = await session.execute(
         select(Asset).where(
             Asset.group_id == group.id,
+            Asset.workspace_id == group.workspace_id,
             Asset.is_archived == False,
             Asset.sell_date.is_(None),
         )
@@ -100,17 +121,21 @@ async def _rollup(
 
 
 async def _institution_name_for(
-    session: AsyncSession, connection_id: Optional[uuid.UUID]
+    session: AsyncSession, group: AssetGroup
 ) -> Optional[str]:
     """Fetch the bank/broker institution name for a synced wallet.
 
-    Returns None for manual wallets (no connection) or if the connection
-    was deleted — callers render the subtitle conditionally on this.
+    Prefers the wallet's own institution (issue #345), falling back to the
+    connection's label. Returns None for manual wallets (no connection) or
+    if the connection was deleted — callers render the subtitle
+    conditionally on this.
     """
-    if connection_id is None:
+    if group.institution is not None:
+        return group.institution.name
+    if group.connection_id is None:
         return None
     row = await session.execute(
-        select(BankConnection.institution_name).where(BankConnection.id == connection_id)
+        select(BankConnection.institution_name).where(BankConnection.id == group.connection_id)
     )
     return row.scalar_one_or_none()
 
@@ -143,19 +168,6 @@ async def get_groups(
     # because of this — now it's a constant ~3 round-trips.
     rollups = await _bulk_rollup(session, user_id, primary)
 
-    # Pre-load institution names for all connection_ids in one query.
-    conn_ids = [g.connection_id for g in groups if g.connection_id is not None]
-    inst_by_conn: dict[uuid.UUID, str] = {}
-    if conn_ids:
-        from app.models.bank_connection import BankConnection
-        conn_rows = (await session.execute(
-            select(BankConnection.id, BankConnection.institution_name)
-            .where(BankConnection.id.in_(conn_ids))
-        )).all()
-        for cid, name in conn_rows:
-            if name:
-                inst_by_conn[cid] = name
-
     reads = []
     for g in groups:
         count, cv, cvp = rollups.get(g.id, (0, Decimal("0"), Decimal("0")))
@@ -165,7 +177,7 @@ async def get_groups(
         # "MeuPluggy 4 · 0 items" after reconnects/migrations.
         if g.source != "manual" and count == 0:
             continue
-        institution = inst_by_conn.get(g.connection_id) if g.connection_id else None
+        institution = await _institution_name_for(session, g)
         reads.append(_group_to_read(g, count, cv, cvp, institution))
     return reads
 
@@ -251,17 +263,22 @@ async def get_group(
         return None
     primary = await _primary_currency_for(session, user_id)
     count, cv, cvp = await _rollup(session, group, primary)
-    institution = await _institution_name_for(session, group.connection_id)
+    institution = await _institution_name_for(session, group)
     return _group_to_read(group, count, cv, cvp, institution)
 
 
-async def _next_position(session: AsyncSession, user_id: uuid.UUID) -> int:
-    # Position is per-user for sync compatibility — the connection sync path
-    # also calls this, and isn't yet workspace-scoped.
+async def _next_position(
+    session: AsyncSession, user_id: uuid.UUID, workspace_id: Optional[uuid.UUID]
+) -> int:
+    # Wallets are ordered per workspace, whoever created them. A sync that
+    # names no workspace falls back to the user's own wallets.
+    scope = (
+        AssetGroup.workspace_id == workspace_id
+        if workspace_id is not None
+        else AssetGroup.user_id == user_id
+    )
     row = await session.execute(
-        select(func.coalesce(func.max(AssetGroup.position), -1) + 1).where(
-            AssetGroup.user_id == user_id
-        )
+        select(func.coalesce(func.max(AssetGroup.position), -1) + 1).where(scope)
     )
     return int(row.scalar() or 0)
 
@@ -276,7 +293,7 @@ async def create_group(
     # groups don't fight with existing drag-ordered ones.
     position = data.position
     if position == 0:
-        position = await _next_position(session, user_id)
+        position = await _next_position(session, user_id, workspace_id)
     group = AssetGroup(
         user_id=user_id,
         workspace_id=workspace_id,
@@ -311,8 +328,53 @@ async def update_group(
     await session.refresh(group)
     primary = await _primary_currency_for(session, user_id)
     count, cv, cvp = await _rollup(session, group, primary)
-    institution = await _institution_name_for(session, group.connection_id)
+    institution = await _institution_name_for(session, group)
     return _group_to_read(group, count, cv, cvp, institution)
+
+
+async def reorder_groups(
+    session: AsyncSession,
+    workspace_id: uuid.UUID,
+    group_ids: list[uuid.UUID],
+) -> bool:
+    """Reorder the requested wallets while preserving every other wallet's place.
+
+    The API can receive a subset when a Collection filter is active. Replacing
+    only that subset's slots lets users rearrange what they see without moving
+    hidden wallets unexpectedly. Normalizing all positions also repairs the
+    duplicate/default positions left by older data.
+
+    The rows are locked in id order first: the positions are what concurrent
+    reorders change, so locking in position order lets two of them take the
+    same locks in different orders and deadlock. The slots are then read in
+    the database's own order, so names that tie on position keep the order
+    the database's collation gives them. Only the locked rows are read back:
+    a wallet created after the lock is left where it is, since renumbering it
+    would wait on a row lock this reorder doesn't hold.
+    """
+    locked_ids = (
+        await session.execute(
+            select(AssetGroup.id)
+            .where(AssetGroup.workspace_id == workspace_id)
+            .order_by(AssetGroup.id)
+            .with_for_update()
+        )
+    ).scalars().all()
+    result = await session.execute(
+        select(AssetGroup)
+        .where(AssetGroup.workspace_id == workspace_id, AssetGroup.id.in_(locked_ids))
+        .order_by(AssetGroup.position, AssetGroup.name, AssetGroup.id)
+        .execution_options(populate_existing=True)
+    )
+    groups = list(result.scalars().all())
+    reordered = place_in_order(groups, group_ids)
+    if reordered is None:
+        return False
+    for position, group in enumerate(reordered):
+        group.position = position
+
+    await session.commit()
+    return True
 
 
 async def delete_group(session: AsyncSession, group_id: uuid.UUID, workspace_id: uuid.UUID) -> bool:
@@ -334,6 +396,8 @@ async def ensure_group_for_connection(
     source: str,
     external_id: Optional[str],
     default_name: str,
+    institution_id: Optional[uuid.UUID] = None,
+    workspace_id: Optional[uuid.UUID] = None,
 ) -> AssetGroup:
     """Return (creating if absent) the group that owns a connection's assets.
 
@@ -343,6 +407,21 @@ async def ensure_group_for_connection(
     otherwise (user_id, source, connection_id). The name is only applied
     on creation — users are free to rename synced groups later.
     """
+
+    def _align(g: AssetGroup) -> AssetGroup:
+        # Re-link if the connection was recreated. Name is preserved. The
+        # wallet key is unique per (user, source) across workspaces, so a
+        # match from another workspace means the bank moved there — the
+        # wallet follows its connection.
+        if g.connection_id != connection_id:
+            g.connection_id = connection_id
+        if workspace_id is not None and g.workspace_id != workspace_id:
+            g.workspace_id = workspace_id
+        # Backfills groups that predate institution tracking (issue #345).
+        if institution_id is not None and g.institution_id != institution_id:
+            g.institution_id = institution_id
+        return g
+
     # Prefer matching by external_id (Pluggy item id). Falls back to
     # connection_id which is less stable (connection can be deleted/recreated).
     query = select(AssetGroup).where(
@@ -357,18 +436,16 @@ async def ensure_group_for_connection(
     result = await session.execute(query)
     group = result.scalar_one_or_none()
     if group:
-        # Re-link if the connection was recreated. Name is preserved.
-        if group.connection_id != connection_id:
-            group.connection_id = connection_id
-        return group
+        return _align(group)
 
-    position = await _next_position(session, user_id)
+    position = await _next_position(session, user_id, workspace_id)
     # Disambiguate when the user has multiple connections from the same
     # institution (common with Pluggy sandbox, where every item comes back
     # as "MeuPluggy"). Appends " 2", " 3", etc. until we find a free name.
     # User can rename freely afterwards without affecting sync matching,
-    # which keys on external_id, not on name.
-    unique_name = await _unique_default_name(session, user_id, default_name)
+    # which keys on external_id, not on name. Clamped so the disambiguating
+    # suffix still fits the 100-char name column.
+    unique_name = await _unique_default_name(session, user_id, default_name[:95])
     group = AssetGroup(
         user_id=user_id,
         name=unique_name,
@@ -378,19 +455,38 @@ async def ensure_group_for_connection(
         source=source,
         connection_id=connection_id,
         external_id=external_id,
+        institution_id=institution_id,
     )
-    session.add(group)
-    await session.flush()
+    if workspace_id is not None:
+        group.workspace_id = workspace_id
+    # A concurrent sync (scheduled + manual) can mint the same key; the
+    # savepoint keeps the loser's IntegrityError from poisoning the
+    # session — re-select and use the winner's row.
+    try:
+        async with session.begin_nested():
+            session.add(group)
+            await session.flush()
+    except IntegrityError:
+        result = await session.execute(query)
+        group = _align(result.scalar_one())
     return group
 
 
 async def _unique_default_name(
-    session: AsyncSession, user_id: uuid.UUID, base: str
+    session: AsyncSession,
+    user_id: uuid.UUID,
+    base: str,
+    exclude_group_id: Optional[uuid.UUID] = None,
 ) -> str:
-    """Return `base` or the first free `base N` for this user."""
-    existing_rows = await session.execute(
-        select(AssetGroup.name).where(AssetGroup.user_id == user_id)
-    )
+    """Return `base` or the first free `base N` for this user.
+
+    A group being renamed in place passes its own id so its current name
+    doesn't count as taken.
+    """
+    query = select(AssetGroup.name).where(AssetGroup.user_id == user_id)
+    if exclude_group_id is not None:
+        query = query.where(AssetGroup.id != exclude_group_id)
+    existing_rows = await session.execute(query)
     taken = {row[0] for row in existing_rows.all()}
     if base not in taken:
         return base

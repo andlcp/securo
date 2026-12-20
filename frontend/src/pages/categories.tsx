@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import axios from 'axios'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -12,17 +12,23 @@ import { Label } from '@/components/ui/label'
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
 } from '@/components/ui/dialog'
-import type { Category, CategoryGroup } from '@/types'
+import type { Category, CategoryGroup, CategoryUsage } from '@/types'
 import { Pencil, Trash2, Plus, ChevronDown, ChevronRight, ChevronsUpDown, Eye, EyeOff } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
-import { invalidateCategoryQueries } from '@/lib/invalidate-queries'
+import { PageRefreshButton } from '@/components/page-refresh-button'
+import { invalidateCategoryQueries, invalidateFinancialQueries } from '@/lib/invalidate-queries'
 import { CategoryIcon } from '@/components/category-icon'
+import { CategorySelect } from '@/components/category-select'
 import { IconPicker } from '@/components/icon-picker'
+import { ColorField } from '@/components/color-field'
+import { parseColor } from '@/lib/color'
 import { useWorkspace } from '@/contexts/workspace-context'
+import { useCollapsedState } from '@/contexts/collapsed-state'
 
 function SectionCard({ children }: { children: React.ReactNode }) {
   return (
@@ -43,6 +49,9 @@ function SectionHeader({ title, titleExtra, action }: { title: string; titleExtr
   )
 }
 
+const DEFAULT_CATEGORY_COLOR = '#6366f1'
+const DEFAULT_GROUP_COLOR = '#6b7280'
+
 export default function CategoriesPage() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
@@ -50,26 +59,38 @@ export default function CategoriesPage() {
   const [catDialogOpen, setCatDialogOpen] = useState(false)
   const [editingCat, setEditingCat] = useState<Category | null>(null)
   const [formIcon, setFormIcon] = useState('circle-help')
-  const [formColor, setFormColor] = useState('#6366f1')
+  const [formColor, setFormColor] = useState(DEFAULT_CATEGORY_COLOR)
+  const [formColorValid, setFormColorValid] = useState(true)
+  // Set once the person picks a color by hand; until then a new category's
+  // color follows the group chosen for it.
+  const [formColorPicked, setFormColorPicked] = useState(false)
   const [formTreatAsTransfer, setFormTreatAsTransfer] = useState(false)
+  const [formIsIncome, setFormIsIncome] = useState(false)
   const [formIgnoreTransfer, setFormIgnoreTransfer] = useState(false)
   const [groupDialogOpen, setGroupDialogOpen] = useState(false)
   const [editingGroup, setEditingGroup] = useState<CategoryGroup | null>(null)
   const [groupFormIcon, setGroupFormIcon] = useState('folder')
-  const [groupFormColor, setGroupFormColor] = useState('#6B7280')
-  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set())
+  const [groupFormColor, setGroupFormColor] = useState(DEFAULT_GROUP_COLOR)
+  const [groupFormColorValid, setGroupFormColorValid] = useState(true)
+  const [collapsedGroups, setCollapsedGroups] = useCollapsedState('categoryGroups')
   const [deletingCategory, setDeletingCategory] = useState<Category | null>(null)
   const [deletingGroup, setDeletingGroup] = useState<CategoryGroup | null>(null)
   const [hidingCategory, setHidingCategory] = useState<
     { category: Category; rules: { id: string; name: string }[] } | null
   >(null)
+  // Set when the category being deleted still holds something. The deletion
+  // then waits for a destination instead of going through.
+  const [transferringCategory, setTransferringCategory] = useState<
+    { category: Category; usage: CategoryUsage } | null
+  >(null)
+  const [transferTargetId, setTransferTargetId] = useState('')
 
   const { data: groups } = useQuery({
     queryKey: ['category-groups', 'management'],
     queryFn: groupsApi.listIncludingHidden,
   })
 
-  const { data: categoriesList } = useQuery({
+  const { data: categoriesList, isFetching: categoriesFetching } = useQuery({
     queryKey: ['categories', 'management'],
     queryFn: categoriesApi.listIncludingHidden,
   })
@@ -84,7 +105,16 @@ export default function CategoriesPage() {
   })
   const updateCatMutation = useMutation({
     mutationFn: ({ id, ...data }: Partial<Category> & { id: string }) => categoriesApi.update(id, data),
-    onSuccess: () => { invalidateAll(); setCatDialogOpen(false); setEditingCat(null); toast.success(t('categories.updated')) },
+    onSuccess: () => {
+      invalidateAll()
+      // What a category's credits count as decides the totals (#1177).
+      invalidateFinancialQueries(queryClient)
+      queryClient.invalidateQueries({ queryKey: ['recurring', 'month-summary'] })
+      setCatDialogOpen(false)
+      setEditingCat(null)
+      toast.success(t('categories.updated'))
+    },
+    onError: (err: unknown) => toast.error(extractApiError(err, t('common.error'))),
   })
 
   // Hiding is its own mutation: it can also retire the rules that assign the
@@ -124,8 +154,21 @@ export default function CategoriesPage() {
     }
   }
   const deleteCatMutation = useMutation({
-    mutationFn: (id: string) => categoriesApi.delete(id),
-    onSuccess: () => { invalidateAll(); setDeletingCategory(null); toast.success(t('categories.deleted')) },
+    mutationFn: ({ id, transferToId }: { id: string; transferToId?: string }) =>
+      categoriesApi.delete(id, transferToId),
+    onSuccess: (_data, variables) => {
+      invalidateAll()
+      setDeletingCategory(null)
+      setTransferringCategory(null)
+      // A transfer rewrites transactions, budgets, recurring entries and
+      // rules, so the screens built on them are all stale now.
+      if (variables.transferToId) {
+        for (const key of ['transactions', 'budgets', 'recurring-transactions', 'rules']) {
+          queryClient.invalidateQueries({ queryKey: [key] })
+        }
+      }
+      toast.success(t('categories.deleted'))
+    },
     onError: (err: unknown) => {
       // The API answers 409 with an English sentence; show the translated one instead.
       if (axios.isAxiosError(err) && err.response?.status === 409) {
@@ -135,6 +178,52 @@ export default function CategoriesPage() {
       toast.error(extractApiError(err, t('common.error')))
     },
   })
+
+  // Deleting used to be refused whenever anything pointed at the category.
+  // Now the references are counted first, and the user is only interrupted
+  // when there is something to decide.
+  async function handleDeleteCategory(cat: Category) {
+    try {
+      const usage = await queryClient.fetchQuery({
+        queryKey: ['category-usage', cat.id],
+        queryFn: () => categoriesApi.usage(cat.id),
+        staleTime: 0,
+      })
+      const isUsed =
+        usage.transactions > 0
+        || usage.budgets > 0
+        || usage.recurring_transactions > 0
+        || usage.rules.length > 0
+      if (!isUsed) {
+        setDeletingCategory(cat)
+        return
+      }
+      setTransferTargetId('')
+      setTransferringCategory({ category: cat, usage })
+    } catch (err) {
+      toast.error(extractApiError(err, t('common.error')))
+    }
+  }
+
+  // What the destination picker offers: every visible category except the one
+  // on its way out, kept in its groups so it reads like the pickers elsewhere.
+  const transferOptions = useMemo(() => {
+    const sourceId = transferringCategory?.category.id
+    const available = (categoriesList ?? []).filter(
+      (cat) => !cat.is_hidden && cat.id !== sourceId,
+    )
+    const availableIds = new Set(available.map((cat) => cat.id))
+    return {
+      categories: available,
+      groups: (groups ?? [])
+        .filter((group) => !group.is_hidden)
+        .map((group) => ({
+          ...group,
+          categories: (group.categories ?? []).filter((cat) => availableIds.has(cat.id)),
+        }))
+        .filter((group) => group.categories.length > 0),
+    }
+  }, [categoriesList, groups, transferringCategory])
 
   const createGroupMutation = useMutation({
     mutationFn: (g: Partial<CategoryGroup>) => groupsApi.create(g),
@@ -167,8 +256,13 @@ export default function CategoriesPage() {
   const openCatDialog = (cat: Category | null) => {
     setEditingCat(cat)
     setFormIcon(cat?.icon ?? 'circle-help')
-    setFormColor(cat?.color ?? '#6366f1')
+    // A color saved before the API checked it may not be a color at all; it
+    // opens as the default rather than as an error that holds Save.
+    setFormColor(parseColor(cat?.color ?? '') ?? DEFAULT_CATEGORY_COLOR)
+    setFormColorValid(true)
+    setFormColorPicked(false)
     setFormTreatAsTransfer(cat?.treat_as_transfer ?? false)
+    setFormIsIncome(cat?.is_income ?? false)
     setFormIgnoreTransfer(cat?.is_ignored ?? false)
     setCatDialogOpen(true)
   }
@@ -176,7 +270,8 @@ export default function CategoriesPage() {
   const openGroupDialog = (group: CategoryGroup | null) => {
     setEditingGroup(group)
     setGroupFormIcon(group?.icon ?? 'folder')
-    setGroupFormColor(group?.color ?? '#6B7280')
+    setGroupFormColor(parseColor(group?.color ?? '') ?? DEFAULT_GROUP_COLOR)
+    setGroupFormColorValid(true)
     setGroupDialogOpen(true)
   }
 
@@ -187,11 +282,19 @@ export default function CategoriesPage() {
   )
 
   const renderCategoryItem = (cat: Category) => (
-    <div key={cat.id} className={`flex items-center gap-3 px-4 sm:px-5 pl-6 sm:pl-12 py-2.5 border-b border-border last:border-0 hover:bg-muted transition-colors ${cat.is_hidden ? 'opacity-60' : ''}`}>
+    <div key={cat.id} className={`flex items-center gap-3 px-4 sm:px-5 ps-6 sm:ps-12 py-2.5 border-b border-border last:border-0 hover:bg-muted transition-colors ${cat.is_hidden ? 'opacity-60' : ''}`}>
       <CategoryIcon icon={cat.icon} color={cat.color} size="md" />
       <div className="flex-1 min-w-0 flex items-center gap-2">
         <span className="text-sm font-medium text-foreground truncate">{cat.name}</span>
         {cat.is_hidden && renderHiddenBadge(t('categories.hiddenBadge'))}
+        {cat.is_income && (
+          <span
+            className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border shrink-0"
+            title={t('categories.isIncomeDesc')}
+          >
+            {t('categories.isIncomeBadge')}
+          </span>
+        )}
         {cat.treat_as_transfer && (
           <span
             className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border shrink-0"
@@ -214,7 +317,7 @@ export default function CategoriesPage() {
         <span className="text-xs text-muted-foreground font-mono">{cat.color}</span>
       </div>
       {canWrite && (
-        <div className="flex items-center gap-1 shrink-0 ml-2">
+        <div className="flex items-center gap-1 shrink-0 ms-2">
           <button
             className="p-1.5 rounded-md text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
             onClick={() => openCatDialog(cat)}
@@ -222,7 +325,7 @@ export default function CategoriesPage() {
           >
             <Pencil size={13} />
           </button>
-          {cat.is_system ? (
+          {cat.is_system && (
             <button
               className="p-1.5 rounded-md text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
               onClick={() => handleToggleHidden(cat)}
@@ -231,16 +334,15 @@ export default function CategoriesPage() {
             >
               {cat.is_hidden ? <Eye size={13} /> : <EyeOff size={13} />}
             </button>
-          ) : (
-            <button
-              className="p-1.5 rounded-md text-muted-foreground hover:text-rose-500 hover:bg-rose-50 transition-colors"
-              onClick={() => setDeletingCategory(cat)}
-              disabled={deleteCatMutation.isPending}
-              title={t('common.delete')}
-            >
-              <Trash2 size={13} />
-            </button>
           )}
+          <button
+            className="p-1.5 rounded-md text-muted-foreground hover:text-rose-500 hover:bg-rose-50 transition-colors"
+            onClick={() => handleDeleteCategory(cat)}
+            disabled={deleteCatMutation.isPending}
+            title={t('common.delete')}
+          >
+            <Trash2 size={13} />
+          </button>
         </div>
       )}
     </div>
@@ -248,7 +350,16 @@ export default function CategoriesPage() {
 
   return (
     <div>
-      <PageHeader section={t('categories.title')} title={t('categories.title')} />
+      <PageHeader
+        section={t('categories.title')}
+        title={t('categories.title')}
+        action={
+          <PageRefreshButton
+            onRefresh={() => queryClient.refetchQueries({ type: 'active' })}
+            refreshing={categoriesFetching}
+          />
+        }
+      />
 
       <p className="mb-4 text-sm text-muted-foreground">
         {t('categories.hiddenScopeDescription')}
@@ -277,10 +388,23 @@ export default function CategoriesPage() {
           action={
             canWrite ? (
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="gap-1.5 h-8" onClick={() => openGroupDialog(null)}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-1.5 h-8"
+                  onClick={() => openGroupDialog(null)}
+                  aria-label={t('groups.add')}
+                  title={t('groups.add')}
+                >
                   <Plus size={13} /> <span className="hidden sm:inline">{t('groups.add')}</span>
                 </Button>
-                <Button size="sm" className="gap-1.5 h-8" onClick={() => openCatDialog(null)}>
+                <Button
+                  size="sm"
+                  className="gap-1.5 h-8"
+                  onClick={() => openCatDialog(null)}
+                  aria-label={t('categories.addCategory')}
+                  title={t('categories.addCategory')}
+                >
                   <Plus size={13} /> <span className="hidden sm:inline">{t('categories.addCategory')}</span>
                 </Button>
               </div>
@@ -294,7 +418,7 @@ export default function CategoriesPage() {
               <div key={group.id} className={group.is_hidden ? 'opacity-60' : ''}>
                 <div className="flex items-center gap-2 px-4 sm:px-5 py-3 border-b border-border bg-muted/40">
                   <button
-                    className="flex items-center gap-2 flex-1 min-w-0 text-left"
+                    className="flex items-center gap-2 flex-1 min-w-0 text-start"
                     onClick={() => toggleCollapse(group.id)}
                   >
                     {isCollapsed ? <ChevronRight size={14} className="text-muted-foreground shrink-0" /> : <ChevronDown size={14} className="text-muted-foreground shrink-0" />}
@@ -312,7 +436,7 @@ export default function CategoriesPage() {
                       >
                         <Pencil size={13} />
                       </button>
-                      {group.is_system ? (
+                      {group.is_system && (
                         <button
                           className="p-1.5 rounded-md text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
                           onClick={() => updateGroupMutation.mutate({ id: group.id, is_hidden: !group.is_hidden })}
@@ -321,16 +445,15 @@ export default function CategoriesPage() {
                         >
                           {group.is_hidden ? <Eye size={13} /> : <EyeOff size={13} />}
                         </button>
-                      ) : (
-                        <button
-                          className="p-1.5 rounded-md text-muted-foreground hover:text-rose-500 hover:bg-rose-50 transition-colors"
-                          onClick={() => setDeletingGroup(group)}
-                          disabled={deleteGroupMutation.isPending}
-                          title={t('common.delete')}
-                        >
-                          <Trash2 size={13} />
-                        </button>
                       )}
+                      <button
+                        className="p-1.5 rounded-md text-muted-foreground hover:text-rose-500 hover:bg-rose-50 transition-colors"
+                        onClick={() => setDeletingGroup(group)}
+                        disabled={deleteGroupMutation.isPending}
+                        title={t('common.delete')}
+                      >
+                        <Trash2 size={13} />
+                      </button>
                     </div>
                   )}
                 </div>
@@ -359,6 +482,7 @@ export default function CategoriesPage() {
             key={editingCat?.id ?? 'new'}
             onSubmit={(e) => {
               e.preventDefault()
+              if (!formColorValid) return
               const formData = new FormData(e.currentTarget)
               const data = {
                 name: formData.get('name') as string,
@@ -366,6 +490,7 @@ export default function CategoriesPage() {
                 color: formData.get('color') as string,
                 group_id: (formData.get('group_id') as string) || null,
                 treat_as_transfer: formTreatAsTransfer,
+                is_income: formIsIncome,
                 is_ignored: formIgnoreTransfer
               }
               if (editingCat) {
@@ -376,7 +501,7 @@ export default function CategoriesPage() {
             }}
             className="flex min-h-0 flex-1 flex-col"
           >
-            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-3">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pe-3">
               <div className="space-y-2">
                 <Label>{t('groups.name')}</Label>
                 <Input name="name" defaultValue={editingCat?.name ?? ''} required />
@@ -386,6 +511,13 @@ export default function CategoriesPage() {
                 <select
                   name="group_id"
                   defaultValue={editingCat?.group_id ?? ''}
+                  onChange={(e) => {
+                    // An existing category keeps its color; a new one takes
+                    // its group's color until a color is picked by hand.
+                    if (editingCat || formColorPicked) return
+                    const group = groups?.find((g) => g.id === e.target.value)
+                    setFormColor(group?.color ?? DEFAULT_CATEGORY_COLOR)
+                  }}
                   className="w-full border border-border rounded-lg px-3 py-2 text-sm bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">{t('categories.noGroup')}</option>
@@ -398,7 +530,7 @@ export default function CategoriesPage() {
               </div>
               <div className="space-y-2">
                 <Label>{t('groups.color')}</Label>
-                <Input name="color" type="color" value={formColor} onChange={(e) => setFormColor(e.target.value)} required className="h-9 px-2 py-1" />
+                <ColorField name="color" value={formColor} onChange={(c) => { setFormColor(c); setFormColorPicked(true) }} onValidityChange={setFormColorValid} />
               </div>
               <div className="space-y-2">
                 <Label>{t('groups.icon')}</Label>
@@ -406,6 +538,18 @@ export default function CategoriesPage() {
                 <input type="hidden" name="icon" value={formIcon} />
               </div>
               <div className="pt-2 border-t border-border">
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formIsIncome}
+                    onChange={(e) => setFormIsIncome(e.target.checked)}
+                    className="h-4 w-4 mt-0.5 rounded border-border shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <span className="text-sm font-medium text-foreground">{t('categories.isIncome')}</span>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t('categories.isIncomeDesc')}</p>
+                  </div>
+                </label>
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -436,7 +580,7 @@ export default function CategoriesPage() {
               <Button type="button" variant="outline" onClick={() => { setCatDialogOpen(false); setEditingCat(null) }}>
                 {t('common.cancel')}
               </Button>
-              <Button type="submit">{t('common.save')}</Button>
+              <Button type="submit" disabled={!formColorValid}>{t('common.save')}</Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -452,6 +596,7 @@ export default function CategoriesPage() {
             key={editingGroup?.id ?? 'new-group'}
             onSubmit={(e) => {
               e.preventDefault()
+              if (!groupFormColorValid) return
               const formData = new FormData(e.currentTarget)
               const data = {
                 name: formData.get('name') as string,
@@ -477,7 +622,7 @@ export default function CategoriesPage() {
             </div>
             <div className="space-y-2">
               <Label>{t('groups.color')}</Label>
-              <Input name="color" type="color" value={groupFormColor} onChange={(e) => setGroupFormColor(e.target.value)} required className="h-9 px-2 py-1" />
+              <ColorField name="color" value={groupFormColor} onChange={setGroupFormColor} onValidityChange={setGroupFormColorValid} />
             </div>
             <div className="space-y-2">
               <Label>{t('groups.icon')}</Label>
@@ -488,7 +633,7 @@ export default function CategoriesPage() {
               <Button type="button" variant="outline" onClick={() => { setGroupDialogOpen(false); setEditingGroup(null) }}>
                 {t('common.cancel')}
               </Button>
-              <Button type="submit">{t('common.save')}</Button>
+              <Button type="submit" disabled={!groupFormColorValid}>{t('common.save')}</Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -500,7 +645,9 @@ export default function CategoriesPage() {
         description={t('categories.confirmDeleteDescription', { name: deletingCategory?.name })}
         isPending={deleteCatMutation.isPending}
         onClose={() => setDeletingCategory(null)}
-        onConfirm={() => deletingCategory && deleteCatMutation.mutate(deletingCategory.id)}
+        onConfirm={() =>
+          deletingCategory && deleteCatMutation.mutate({ id: deletingCategory.id })
+        }
       />
 
       <DeleteConfirmationDialog
@@ -511,6 +658,74 @@ export default function CategoriesPage() {
         onClose={() => setDeletingGroup(null)}
         onConfirm={() => deletingGroup && deleteGroupMutation.mutate(deletingGroup.id)}
       />
+
+      <Dialog
+        open={!!transferringCategory}
+        onOpenChange={(open) => {
+          if (!open && !deleteCatMutation.isPending) setTransferringCategory(null)
+        }}
+      >
+        <DialogContent className="sm:max-w-md" showCloseButton={!deleteCatMutation.isPending}>
+          <DialogHeader>
+            <DialogTitle>
+              {t('categories.deleteInUseTitle', { name: transferringCategory?.category.name })}
+            </DialogTitle>
+            <DialogDescription>{t('categories.deleteInUseDescription')}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <ul className="rounded-lg border border-border divide-y divide-border">
+              {([
+                ['nav.transactions', transferringCategory?.usage.transactions ?? 0],
+                ['nav.budgets', transferringCategory?.usage.budgets ?? 0],
+                ['nav.recurring', transferringCategory?.usage.recurring_transactions ?? 0],
+                ['nav.rules', transferringCategory?.usage.rules.length ?? 0],
+              ] as const)
+                .filter(([, count]) => count > 0)
+                .map(([label, count]) => (
+                  <li
+                    key={label}
+                    className="flex items-center justify-between px-3 py-2 text-sm"
+                  >
+                    <span className="text-muted-foreground">{t(label)}</span>
+                    <span className="font-medium text-foreground tabular-nums">{count}</span>
+                  </li>
+                ))}
+            </ul>
+            <div className="space-y-2">
+              <Label>{t('categories.deleteTransferLabel')}</Label>
+              <CategorySelect
+                value={transferTargetId}
+                onChange={setTransferTargetId}
+                categories={transferOptions.categories}
+                groups={transferOptions.groups}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setTransferringCategory(null)}
+              disabled={deleteCatMutation.isPending}
+            >
+              {t('common.cancel')}
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={!transferTargetId || deleteCatMutation.isPending}
+              onClick={() =>
+                transferringCategory
+                && deleteCatMutation.mutate({
+                  id: transferringCategory.category.id,
+                  transferToId: transferTargetId,
+                })
+              }
+            >
+              <Trash2 size={14} className="me-1" />
+              {t('categories.deleteAndTransfer')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={!!hidingCategory} onOpenChange={(open) => !open && setHidingCategory(null)}>
         <DialogContent className="sm:max-w-lg">

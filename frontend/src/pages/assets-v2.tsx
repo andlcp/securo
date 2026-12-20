@@ -2699,8 +2699,8 @@ function AssetDetail({ name, maturityDate, assetId, currency, locale: loc, purch
                         : v.toFixed(2)}
                   />
                   <RechartsTooltip
-                    formatter={(value: number | undefined) => [
-                      formatCurrency(value ?? 0,
+                    formatter={(value) => [
+                      formatCurrency(Number(value ?? 0),
                         priceHistory?.currency || currency, loc),
                       'Cotação',
                     ]}
@@ -2807,8 +2807,8 @@ function AssetDetail({ name, maturityDate, assetId, currency, locale: loc, purch
                   }}
                 />
                 <RechartsTooltip
-                  formatter={(value: number | undefined, key: unknown) => [
-                    mask(formatCurrency(value ?? 0, currency, loc)),
+                  formatter={(value, key) => [
+                    mask(formatCurrency(Number(value ?? 0), currency, loc)),
                     key === 'market_amount' ? 'A mercado' : (hasMarketSeries ? 'Na curva' : 'Valor'),
                   ]}
                   labelFormatter={(label: unknown) => new Date(String(label) + 'T00:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}

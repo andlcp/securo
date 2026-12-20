@@ -1,14 +1,26 @@
 # backend/app/schemas/rule.py
+import datetime
 import uuid
 from typing import Any, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class RuleCondition(BaseModel):
-    field: str   # description, payee, notes, amount, type, account_id, payee_id, date
-    op: str      # contains, not_contains, equals, not_equals, starts_with, ends_with, regex, gt, gte, lt, lte
-    value: Any   # str or number depending on field
+    field: str = Field(
+        description=(
+            "Transaction field to match: description, payee, notes, amount, type, "
+            "account_id, payee_id, category_id, category_group_id, date, status, "
+            "or provider_category."
+        )
+    )
+    op: str = Field(
+        description=(
+            "Comparison operator: contains, not_contains, equals, not_equals, "
+            "starts_with, ends_with, regex, gt, gte, lt, or lte."
+        )
+    )
+    value: Any = Field(description="Value to compare against (string, number, or UUID).")
 
     @field_validator("value")
     @classmethod
@@ -132,3 +144,89 @@ class RuleImportResponse(BaseModel):
     imported: int
     skipped: int
     overwritten: int
+
+
+class RulePreviewRequest(BaseModel):
+    """A draft rule sent from the editor, before it is saved.
+
+    Carries the same save-time flags as `RuleCreate` — the preview answers
+    "what happens when I save this?", and saving an inactive rule, or one not
+    being applied to existing transactions, changes nothing right now.
+    Name and priority play no part: neither decides what a rule matches.
+    """
+
+    conditions_op: str = "and"
+    conditions: list[RuleConditionNode]
+    actions: list[RuleAction] = []
+    is_active: bool = True
+    apply_to_existing: bool = True
+    overwrite_existing_categories: bool = False
+    limit: int = Field(default=20, ge=1, le=100)
+    # The sample is a window over the matches, newest first. Counts are exact
+    # whatever the window is, so the editor pages through a broad rule's
+    # matches instead of judging it by the first screenful.
+    offset: int = Field(default=0, ge=0)
+
+
+class RulePreviewItem(BaseModel):
+    """One matched transaction plus the category the draft rule would leave it in."""
+
+    id: uuid.UUID
+    date: datetime.date
+    description: str
+    # float, not Decimal: this is display data for the editor's preview table,
+    # and Decimal would serialize as a JSON string the UI has to coerce back.
+    amount: float
+    currency: str
+    type: str
+    current_category_id: Optional[uuid.UUID] = None
+    current_category_name: Optional[str] = None
+    # Split across categories: no category of its own, and rules leave it alone.
+    current_has_category_lines: bool = False
+    new_category_id: Optional[uuid.UUID] = None
+    new_category_name: Optional[str] = None
+    # False when the rule matches but leaves the transaction as it is — most
+    # often because it already has a category and the draft does not overwrite.
+    will_change: bool
+
+
+class RulePreviewResponse(BaseModel):
+    matched: int
+    will_change: int
+    # False when the draft's own flags mean saving it touches nothing now: an
+    # inactive rule, or one not being applied to existing transactions. The
+    # matches are still reported, so the conditions can be checked either way.
+    will_apply: bool
+    # The requested window of the matches — `offset` through `offset + limit`,
+    # newest first. Compare `offset + len(sample)` with `matched` to know
+    # whether more can be fetched.
+    sample: list[RulePreviewItem]
+    offset: int = 0
+
+
+class RulePackRead(BaseModel):
+    code: str
+    name: str
+    names: dict[str, str] = Field(description="The pack's name per locale; `name` is the English one.")
+    flag: str
+    rule_count: int
+    installed: bool
+    rules_from_pack: int = Field(description="Rules in this workspace that still come from the pack.")
+
+
+class RuleRefRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    name: str
+
+
+class RulePackRemovalRead(BaseModel):
+    """Removing a pack deletes `remove` and leaves `keep`, the rules the user
+    edited after installing, as their own."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    remove: list[RuleRefRead]
+    keep: list[RuleRefRead]
+    token: str = Field(description="Pass it back to remove the pack; refused if the plan changed since.")

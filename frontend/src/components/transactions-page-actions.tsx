@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
-import { ArrowLeftRight, CalendarDays, Copy, Download, List, MoreHorizontal } from 'lucide-react'
+import { ArrowLeftRight, CalendarDays, Copy, Download, List, MoreHorizontal, RefreshCw, ScanText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { MonthStepper } from '@/components/month-stepper'
+import { TransactionsViewSwitcher, type TransactionsViewSwitcherProps } from '@/components/transactions-view-switcher'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -21,14 +22,7 @@ type MonthStepperConfig = {
   nextLabel: string
 }
 
-type TransactionsViewMode = 'list' | 'calendar'
-
-type ViewSwitcherConfig = {
-  value: TransactionsViewMode
-  onChange: (value: TransactionsViewMode) => void
-  listLabel: string
-  calendarLabel: string
-}
+type ViewSwitcherConfig = TransactionsViewSwitcherProps
 
 export type TransactionsPageActionsProps = {
   month: MonthStepperConfig
@@ -40,6 +34,11 @@ export type TransactionsPageActionsProps = {
   onAdd?: () => void
   onDuplicate?: () => void
   onTransfer?: () => void
+  /** Read a receipt into a transaction (document reading on). */
+  onScanReceipt?: () => void
+  /** Refetch the current list; `refreshing` spins the icon while it runs. */
+  onRefresh?: () => void
+  refreshing?: boolean
   testId?: string
 }
 
@@ -51,44 +50,31 @@ function HeaderMonthStepper({ month }: { month: MonthStepperConfig }) {
   )
 }
 
-function DesktopViewSwitcher({ view }: { view: ViewSwitcherConfig }) {
-  return (
-    <div className="inline-flex rounded-lg border border-border bg-card p-0.5">
-      <Button
-        variant={view.value === 'list' ? 'secondary' : 'ghost'}
-        size="sm"
-        className="h-8 gap-1.5 px-2.5"
-        aria-pressed={view.value === 'list'}
-        onClick={() => view.onChange('list')}
-      >
-        <List size={14} />
-        {view.listLabel}
-      </Button>
-      <Button
-        variant={view.value === 'calendar' ? 'secondary' : 'ghost'}
-        size="sm"
-        className="h-8 gap-1.5 px-2.5"
-        aria-pressed={view.value === 'calendar'}
-        onClick={() => view.onChange('calendar')}
-      >
-        <CalendarDays size={14} />
-        {view.calendarLabel}
-      </Button>
-    </div>
-  )
-}
-
 function DesktopSecondaryActions(props: TransactionsPageActionsProps) {
   const { t } = useTranslation()
   return (
     <div className="hidden sm:contents">
-      <DesktopViewSwitcher view={props.view} />
+      <TransactionsViewSwitcher {...props.view} />
       {props.columnPicker}
+      {props.onRefresh && (
+        <Button
+          variant="outline"
+          size="icon"
+          className="!size-9"
+          aria-label={t('transactions.refresh')}
+          data-testid="refresh-transactions"
+          disabled={props.refreshing}
+          onClick={props.onRefresh}
+        >
+          <RefreshCw size={16} className={props.refreshing ? 'animate-spin' : ''} />
+        </Button>
+      )}
       <Button variant="outline" disabled={props.exporting} onClick={props.onExport}>
-        <Download size={16} className="mr-1.5" />{props.exportLabel}
+        <Download size={16} className="me-1.5" />{props.exportLabel}
       </Button>
-      {props.onDuplicate && <Button variant="outline" onClick={props.onDuplicate}><Copy size={16} className="mr-1.5" />{t('transactions.duplicate')}</Button>}
-      {props.onTransfer && <Button variant="outline" onClick={props.onTransfer}><ArrowLeftRight size={16} className="mr-1.5" />{t('transactions.transfer')}</Button>}
+      {props.onDuplicate && <Button variant="outline" onClick={props.onDuplicate}><Copy size={16} className="me-1.5" />{t('transactions.duplicate')}</Button>}
+      {props.onTransfer && <Button variant="outline" onClick={props.onTransfer}><ArrowLeftRight size={16} className="me-1.5" />{t('transactions.transfer')}</Button>}
+      {props.onScanReceipt && <Button variant="outline" onClick={props.onScanReceipt} data-testid="scan-receipt"><ScanText size={16} className="me-1.5" />{t('documentAi.receipt.action')}</Button>}
     </div>
   )
 }
@@ -122,9 +108,11 @@ function MobileSecondaryMenu(props: TransactionsPageActionsProps) {
           <DropdownMenuRadioItem value="calendar"><CalendarDays />{props.view.calendarLabel}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled={props.exporting} onClick={props.onExport}><Download size={16} className="mr-2" />{props.exportLabel}</DropdownMenuItem>
-        {props.onDuplicate && <DropdownMenuItem onClick={props.onDuplicate}><Copy size={16} className="mr-2" />{t('transactions.duplicate')}</DropdownMenuItem>}
-        {props.onTransfer && <DropdownMenuItem onClick={props.onTransfer}><ArrowLeftRight size={16} className="mr-2" />{t('transactions.transfer')}</DropdownMenuItem>}
+        <DropdownMenuItem disabled={props.exporting} onClick={props.onExport}><Download size={16} className="me-2" />{props.exportLabel}</DropdownMenuItem>
+        {props.onRefresh && <DropdownMenuItem onClick={props.onRefresh}><RefreshCw size={16} className="me-2" />{t('transactions.refresh')}</DropdownMenuItem>}
+        {props.onDuplicate && <DropdownMenuItem onClick={props.onDuplicate}><Copy size={16} className="me-2" />{t('transactions.duplicate')}</DropdownMenuItem>}
+        {props.onTransfer && <DropdownMenuItem onClick={props.onTransfer}><ArrowLeftRight size={16} className="me-2" />{t('transactions.transfer')}</DropdownMenuItem>}
+        {props.onScanReceipt && <DropdownMenuItem onClick={props.onScanReceipt}><ScanText size={16} className="me-2" />{t('documentAi.receipt.action')}</DropdownMenuItem>}
       </DropdownMenuContent>
     </DropdownMenu>
   )

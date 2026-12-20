@@ -137,7 +137,7 @@ export function MonthlyGrowthChart({
               padding: 10,
             }}
             content={(props) => {
-              const payload = (props.payload ?? []) as Array<{ payload?: MonthlyGrowth }>
+              const payload = (props.payload ?? []) as ReadonlyArray<{ payload?: MonthlyGrowth }>
               const r = payload[0]?.payload
               if (!r) return null
               return (

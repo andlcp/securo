@@ -1,4 +1,4 @@
-.venv/
+.venv
 .env
 secrets/
 .worktrees/
@@ -62,16 +62,28 @@ CONTEXTO_SESSAO.md
 
 tmp/
 docker-compose.override.yml
+.idea
+.junie
 
 # Ignore local configuration files
 .vscode/
 
 # Runtime artifacts written by the agents feature (uploaded KB files,
-# downloaded ONNX embedding models, transaction attachments). User data
-# — never commit.
+# downloaded ONNX embedding models, transaction attachments) and local Docker
+# Compose bind mounts (for example ./data/backups). User data — never commit.
 backend/data/
 
 # Ajustes de compose específicos de um servidor (rede do reverse proxy,
 # portas). Mantê-los fora do versionamento evita conflito de merge no
 # docker-compose.server.yml a cada deploy.
 docker-compose.local.yml
+# Default location of STORAGE_LOCAL_PATH ("./data/attachments"), resolved
+# against the working directory. Running the plugin or export scripts from
+# the repository root writes attachments here. Anchored to the root on
+# purpose: a bare "data/" would also match backend/app/data/ (rule packs
+# and default categories), which is versioned.
+/data/
+
+# Python bytecode. A .pyc from .github/ci/ was committed once.
+__pycache__/
+*.pyc

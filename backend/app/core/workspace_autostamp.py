@@ -32,6 +32,7 @@ from app.models.goal import Goal
 from app.models.group import Group, GroupMember
 from app.models.group_settlement import GroupSettlement
 from app.models.import_log import ImportLog
+from app.models.invoice import Invoice, InvoiceAllocation, InvoiceLine, InvoiceSettings
 from app.models.payee import Payee, PayeeMapping, PayeeTaxId
 from app.models.portfolio_daily_snapshot import PortfolioDailySnapshot
 from app.models.portfolio_snapshot import PortfolioSnapshot
@@ -40,6 +41,8 @@ from app.models.rule import Rule
 from app.models.transaction import Transaction
 from app.models.transaction_attachment import TransactionAttachment
 from app.models.transaction_split import TransactionSplit
+from app.models.transaction_category_line import TransactionCategoryLine
+from app.models.recurring_transaction_category_line import RecurringTransactionCategoryLine
 from app.models.workspace import Workspace, WorkspaceMember
 
 
@@ -59,6 +62,10 @@ _AUTOSTAMP_MODELS = (
     GroupMember,
     GroupSettlement,
     ImportLog,
+    Invoice,
+    InvoiceAllocation,
+    InvoiceLine,
+    InvoiceSettings,
     Payee,
     PayeeMapping,
     PayeeTaxId,
@@ -69,6 +76,8 @@ _AUTOSTAMP_MODELS = (
     Transaction,
     TransactionAttachment,
     TransactionSplit,
+    TransactionCategoryLine,
+    RecurringTransactionCategoryLine,
 )
 
 

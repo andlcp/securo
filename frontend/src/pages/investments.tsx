@@ -963,9 +963,9 @@ export default function InvestmentsPage() {
                   width={52}
                 />
                 <Tooltip
-                  formatter={(value: unknown, name: string | undefined) => [
+                  formatter={(value, name) => [
                     `${(value as number).toFixed(2)}%`,
-                    name,
+                    name as string,
                   ]}
                   labelFormatter={label => label as string}
                   contentStyle={tooltipStyle}

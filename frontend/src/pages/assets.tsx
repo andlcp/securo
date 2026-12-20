@@ -1816,7 +1816,7 @@ function AssetDetail({ assetId, currency, locale: loc, purchasePrice, purchaseDa
                   }}
                 />
                 <RechartsTooltip
-                  formatter={(value: number | undefined) => [mask(formatCurrency(value ?? 0, currency, loc)), t('assets.currentValue')]}
+                  formatter={(value) => [mask(formatCurrency(Number(value ?? 0), currency, loc)), t('assets.currentValue')]}
                   labelFormatter={(label: unknown) => new Date(String(label) + 'T00:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}
                   contentStyle={{
                     background: 'var(--card)',

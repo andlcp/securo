@@ -13,6 +13,12 @@ x-backend-env: &backend-env
   BRAPI_API_KEY: ${BRAPI_API_KEY:-}
   FX_SYNC_MODE: ${FX_SYNC_MODE:-scheduled}
   STORAGE_LOCAL_PATH: /app/data/attachments
+  # Pool do banco. Ate o merge da v0.27 estes dois valores ficavam fixos em
+  # backend/app/core/database.py; o upstream passou a le-los daqui, com
+  # padrao 5 + 10. As paginas de Investimentos e Patrimonio disparam ~8
+  # consultas em paralelo e enfileiravam com o padrao menor.
+  DB_POOL_SIZE: "30"
+  DB_MAX_OVERFLOW: "20"
 
 x-backend-base: &backend-base
   build: ./backend

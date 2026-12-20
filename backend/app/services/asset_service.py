@@ -1727,3 +1727,82 @@ async def refresh_all_market_prices(
 
     await session.commit()
     return {"refreshed": refreshed, "skipped": skipped, "rate_limited": 0}
+
+
+# ---------------------------------------------------------------------------
+# FORK: funcoes portadas do asset_service do upstream (v0.27.0).
+#
+# Este arquivo e a versao do fork inteira. Modulos do upstream que o merge
+# trouxe (report_service, agents, MCP) chamam as tres funcoes abaixo; elas nao
+# leem o ledger de transacoes de ativos, entao entram como estao la. Nada no
+# codigo do fork as usa.
+# ---------------------------------------------------------------------------
+from sqlalchemy import and_, or_  # noqa: E402
+
+from app.core.app_clock import app_today  # noqa: E402
+from app.models.asset import ASSET_PRICE_DECIMALS  # noqa: E402
+from app.services.fx_rate_service import convert_or_none  # noqa: E402
+
+
+def held_on(as_of_date: Optional[date] = None):
+    """Filter for assets held on `as_of_date` (today when left out).
+
+    An asset sold after that date was still held on it, so it counts: a past
+    snapshot includes it, and a sale scheduled for a future date only takes
+    the holding out from that date on. From the sale day on it is left out:
+    by then the proceeds are usually recorded in an account.
+    """
+    on = as_of_date if as_of_date is not None else app_today()
+    return or_(Asset.sell_date.is_(None), Asset.sell_date > on)
+
+
+def counts_in_history():
+    """Filter for assets that still shape past totals: not archived, or sold.
+
+    Archiving hides a holding from the current list; it must not rewrite the
+    months it was held. An archived asset whose sale date has come keeps its
+    history up to that date, where `held_on` drops it. An archived asset with
+    no sale date stays out everywhere.
+    """
+    return or_(
+        Asset.is_archived == False,  # noqa: E712
+        and_(Asset.sell_date.is_not(None), Asset.sell_date <= app_today()),
+    )
+
+
+async def stamp_primary_values(
+    session: AsyncSession,
+    asset: AssetRead,
+    primary_currency: str,
+    rates: Optional[dict[str, Optional[Decimal]]] = None,
+) -> None:
+    """Fill ``current_value_primary`` and ``gain_loss_primary`` in place.
+
+    When no FX rate can be resolved both stay NULL instead of a fake 1:1
+    value. List callers pass one ``rates`` dict for the whole request, which
+    keeps the rate resolved for each currency, a missing one included.
+    """
+    if asset.current_value is None:
+        return
+    if asset.currency == primary_currency:
+        asset.current_value_primary = asset.current_value
+        asset.gain_loss_primary = asset.gain_loss
+        return
+    if rates is not None and asset.currency in rates:
+        rate = rates[asset.currency]
+    else:
+        _, rate = await convert_or_none(
+            session, Decimal("1"), asset.currency, primary_currency
+        )
+        if rates is not None:
+            rates[asset.currency] = rate
+    if rate is None:
+        return
+    quantum = Decimal(1).scaleb(-ASSET_PRICE_DECIMALS)
+    asset.current_value_primary = float(
+        (Decimal(str(asset.current_value)) * rate).quantize(quantum)
+    )
+    if asset.gain_loss is not None:
+        asset.gain_loss_primary = float(
+            (Decimal(str(asset.gain_loss)) * rate).quantize(quantum)
+        )
