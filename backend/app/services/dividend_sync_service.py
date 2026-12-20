@@ -269,7 +269,12 @@ async def _process_asset_events(
         session.add_all(new_rows)
         await session.flush()
 
-    return {"created": created, "skipped": skipped, "fetched": len(events)}
+    return {
+        "created": created,
+        "skipped": skipped,
+        "fetched": len(events),
+        "earliest": min((r.date for r in new_rows), default=None),
+    }
 
 
 async def _fetch_for_asset(
@@ -376,6 +381,19 @@ async def sync_user_dividends(
         results.append(await _process_asset_events(session, asset, events, source_label))
     await session.commit()
 
+    # Um provento novo muda a rentabilidade do dia do pagamento em diante, e a
+    # serie diaria fica materializada em portfolio_daily_snapshots. Apagar as
+    # linhas a partir da data mais antiga faz a proxima leitura refaze-las.
+    # Tem de ser no banco: a tarefa diaria roda no worker, outro processo, e
+    # o marcador em memoria (invalidate_ts_cache) so vale para o processo da API.
+    earliest = min((r["earliest"] for r in results if r.get("earliest")), default=None)
+    if earliest is not None:
+        from app.services.portfolio_daily_snapshot_service import invalidate_daily_snapshots
+        from app.services.portfolio_timeseries_service import invalidate_ts_cache
+
+        await invalidate_daily_snapshots(session, user_id, from_date=earliest)
+        invalidate_ts_cache(user_id)
+
     total_created = sum(r["created"] for r in results)
     total_skipped = sum(r["skipped"] for r in results)
     total_fetched = sum(r["fetched"] for r in results)
@@ -385,7 +403,9 @@ async def sync_user_dividends(
             "ticker": a.ticker,
             "name": a.name,
             "source": src,
-            **r,
+            "created": r["created"],
+            "skipped": r["skipped"],
+            "fetched": r["fetched"],
         }
         for a, (_, src), r in zip(assets, fetch_results, results)
         if r["fetched"] > 0 or r["created"] > 0

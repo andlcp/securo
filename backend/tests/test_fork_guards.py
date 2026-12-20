@@ -159,9 +159,9 @@ def test_backup_cobre_ou_exclui_todas_as_tabelas_do_fork():
 
 # --- Fumaça das tarefas agendadas do fork -----------------------------------
 #
-# A tarefa diária de proventos ficou quebrada de 22/05/2026 em diante sem que
-# nada acusasse: um merge do upstream mudou o que `_make_session_maker` devolve
-# e a tarefa, que engole a exceção, passou a falhar em toda execução. Estes
+# A tarefa diária de proventos ficou quebrada de 22/05/2026 a 20/12/2026 sem
+# que nada acusasse: um merge do upstream mudou o que `_make_session_maker`
+# devolve e a tarefa, que engole a exceção, passou a falhar em toda execução. Estes
 # testes só rodam o corpo de cada tarefa com o banco vazio, o bastante para
 # pegar esse tipo de quebra.
 
@@ -187,21 +187,14 @@ async def test_tarefa_de_cotacoes_roda(clean_db):
     assert resultado["refreshed"] == 0
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=TypeError,
-    reason="Defeito conhecido do fork desde 22/05/2026: `_sync_dividends` passa "
-           "adiante a tupla (engine, fábrica). O conserto ficou para depois do "
-           "merge da v0.27 (decisão D4). Ao consertar, este xfail passa a falhar: "
-           "remova a marca.",
-)
 @pytest.mark.asyncio
 async def test_tarefa_de_proventos_roda(clean_db):
     from app.tasks import asset_tasks
 
     with patch.object(asset_tasks, "_make_session_maker", _fabrica_como_a_real):
         resultado = await asset_tasks._sync_dividends()
-    assert resultado["created"] == 0
+    # Banco vazio: nenhum usuario com ativo a mercado, nada a lancar.
+    assert resultado == {"users": 0, "failures": 0}
 
 
 @pytest.mark.asyncio

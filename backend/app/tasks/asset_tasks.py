@@ -185,8 +185,14 @@ def refresh_market_prices() -> dict:
 async def _sync_dividends() -> dict:
     """Async body for the Celery dividend-sync task. Runs the sync per-user
     against Yahoo and inserts new AssetTransaction(type=DIVIDEND) rows."""
-    session_maker = _make_session_maker()
-    return await sync_all_users_dividends(session_maker)
+    # `_make_session_maker` devolve (engine, fabrica). Passar a tupla adiante
+    # fez esta tarefa falhar em toda execucao de 22/05/2026 ate 20/12/2026,
+    # com o erro engolido pelo wrapper abaixo.
+    engine, session_maker = _make_session_maker()
+    try:
+        return await sync_all_users_dividends(session_maker)
+    finally:
+        await engine.dispose()
 
 
 @celery_app.task(name="app.tasks.asset_tasks.sync_dividends")
