@@ -63,7 +63,11 @@ async def fetch_brapi_dividends(
             r.raise_for_status()
             data = r.json()
     except Exception as exc:
-        logger.warning("BRAPI dividends %s fetch failed: %s", ticker, exc)
+        # Nunca `%s` da excecao: a mensagem do httpx traz a URL inteira, e o
+        # token vai na query string.
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        logger.warning("BRAPI dividends %s fetch failed: %s", ticker,
+                       f"HTTP {status}" if status else type(exc).__name__)
         return []
 
     results = data.get("results") or []

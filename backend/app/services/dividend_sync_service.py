@@ -64,6 +64,16 @@ _DEDUPE_WINDOW_DAYS = 20
 _DEDUPE_VALUE_ABS = 0.50  # R$
 _DEDUPE_VALUE_REL = 0.05  # 5 %
 
+# BRAPI desligado para proventos. As duas fontes datam o mesmo pagamento de
+# jeitos diferentes (Yahoo: data-ex; BRAPI: data de pagamento, as vezes semanas
+# depois) e o BRAPI separa JCP e dividendo que o Yahoo soma, entao a regra de
+# duplicatas abaixo (±20 dias, ±5 %) nao reconhece o mesmo pagamento vindo das
+# duas. E qual ativo ia para o BRAPI dependia de quando o limite de requisicoes
+# da chave estourava: em 20/12/2026 uma execucao pegou 14 ativos pelo BRAPI e
+# lancou repeticoes ao lado do historico, quase todo do Yahoo. Uma fonte so,
+# a do historico, ate a regra entre fontes ser refeita.
+_USE_BRAPI_FOR_DIVIDENDS = False
+
 # Per-type withholding factor applied to amount × units before storing.
 # All set to 1.0 — we store GROSS values to keep portfolio rentabilidade
 # on the same basis as the gross CDI benchmark line. Mixing net (after IR
@@ -367,7 +377,7 @@ async def sync_user_dividends(
     # cleared for the dividend endpoint (free plan returns 403), we'd
     # otherwise burn a request per BR ticker before falling back. The
     # probe collapses that to a single wasted call.
-    brapi_enabled = await _probe_brapi_dividends(brapi_token)
+    brapi_enabled = _USE_BRAPI_FOR_DIVIDENDS and await _probe_brapi_dividends(brapi_token)
     if not brapi_enabled and brapi_token:
         logger.info("BRAPI dividend endpoint unavailable for this key — "
                     "falling back to Yahoo for all .SA tickers.")

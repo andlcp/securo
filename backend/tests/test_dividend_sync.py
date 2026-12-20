@@ -116,3 +116,43 @@ async def test_a_tarefa_agendada_lanca_o_provento(session, test_user, test_works
     assert resultado["created"] == 1 and resultado["failures"] == 0
     engine.dispose.assert_awaited_once()
     assert len(await _proventos(session, ativo)) == 1
+
+
+@pytest.mark.asyncio
+async def test_proventos_vem_so_do_yahoo_mesmo_com_chave_do_brapi(
+        session, test_user, test_workspace, monkeypatch):
+    """Com as duas fontes misturadas o mesmo pagamento entrava duas vezes
+    (data-ex numa, data de pagamento na outra)."""
+    ativo = await _carteira(session, test_user, test_workspace)
+    monkeypatch.setattr(dividend_sync_service.get_settings(), "brapi_api_key", "chave-de-teste",
+                        raising=False)
+    brapi = AsyncMock(return_value=[{"date": "2025-03-20", "amount": 0.5, "type": "JCP"}])
+    yahoo = AsyncMock(return_value=[{"date": PAGAMENTO.isoformat(), "amount": 0.5}])
+    with patch.object(dividend_sync_service, "fetch_brapi_dividends", brapi), \
+            patch.object(dividend_sync_service, "fetch_yahoo_dividends", yahoo):
+        resultado = await dividend_sync_service.sync_user_dividends(session, test_user.id)
+
+    brapi.assert_not_awaited()
+    assert resultado["created"] == 1
+    assert [(t.type, t.source) for t in await _proventos(session, ativo)] == [("DIVIDEND", "yfinance")]
+
+
+@pytest.mark.asyncio
+async def test_falha_do_brapi_nao_escreve_o_token_no_log(caplog):
+    import httpx
+
+    from app.services import brapi_service
+
+    token = "segredo-que-nao-pode-vazar"
+
+    def recusa(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, request=request)
+
+    real = httpx.AsyncClient
+    with patch.object(brapi_service.httpx, "AsyncClient",
+                      lambda **kw: real(transport=httpx.MockTransport(recusa), **kw)):
+        with caplog.at_level("WARNING"):
+            assert await brapi_service.fetch_brapi_dividends("TEST3", token) == []
+
+    assert "HTTP 429" in caplog.text
+    assert token not in caplog.text
