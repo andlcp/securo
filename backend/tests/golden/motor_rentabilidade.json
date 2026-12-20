@@ -1,0 +1,6100 @@
+{
+ "cards_a_mercado": {
+  "ACAO3": {
+   "current_value": 1620.0,
+   "gain_loss": 472.0,
+   "invested_total": 1600.0,
+   "rent_pct": 36.238,
+   "units": 120.0
+  },
+  "DESD3": {
+   "current_value": 2120.0,
+   "gain_loss": 120.0,
+   "invested_total": 2000.0,
+   "rent_pct": 6.0,
+   "units": 200.0
+  },
+  "USAC": {
+   "current_value": 1100.0,
+   "gain_loss": 103.5,
+   "invested_total": 1000.0,
+   "rent_pct": 10.35,
+   "units": 10.0
+  },
+  "VEND3": {
+   "current_value": 0.0,
+   "gain_loss": 80.0,
+   "invested_total": 1000.0,
+   "rent_pct": 8.0,
+   "units": 0.0
+  }
+ },
+ "consolidado": [
+  {
+   "by_class": {},
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-01",
+   "return_month": 0.0,
+   "twr_cum": 0.0,
+   "v_end": 0.0
+  },
+  {
+   "by_class": {
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 7000.0
+   },
+   "cashflow": 10000.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-02",
+   "return_month": 0.0,
+   "twr_cum": 0.0,
+   "v_end": 10000.0
+  },
+  {
+   "by_class": {
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 7000.0
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-03",
+   "return_month": 0.0,
+   "twr_cum": 0.0,
+   "v_end": 10000.0
+  },
+  {
+   "by_class": {
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 7000.0
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-04",
+   "return_month": 0.0,
+   "twr_cum": 0.0,
+   "v_end": 10000.0
+  },
+  {
+   "by_class": {
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 7000.0
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-05",
+   "return_month": 0.0,
+   "twr_cum": 0.0,
+   "v_end": 10000.0
+  },
+  {
+   "by_class": {
+    "ACOES": 1028.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 7000.0
+   },
+   "cashflow": 1000.0,
+   "gain": 28.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-06",
+   "return_month": 0.002667,
+   "twr_cum": 0.002667,
+   "v_end": 11028.0
+  },
+  {
+   "by_class": {
+    "ACOES": 2001.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 7000.0
+   },
+   "cashflow": 1000.0,
+   "gain": -27.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-07",
+   "return_month": -0.002342,
+   "twr_cum": 0.000318,
+   "v_end": 12001.0
+  },
+  {
+   "by_class": {
+    "ACOES": 2048.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0
+   },
+   "cashflow": 10000.0,
+   "gain": 47.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-08",
+   "return_month": 0.002765,
+   "twr_cum": 0.003084,
+   "v_end": 22048.0
+  },
+  {
+   "by_class": {
+    "ACOES": 1995.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0
+   },
+   "cashflow": 0.0,
+   "gain": -53.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-09",
+   "return_month": -0.002404,
+   "twr_cum": 0.000672,
+   "v_end": 21995.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4054.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0
+   },
+   "cashflow": 2000.0,
+   "gain": 59.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-10",
+   "return_month": 0.002566,
+   "twr_cum": 0.00324,
+   "v_end": 24054.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4054.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-11",
+   "return_month": 0.0,
+   "twr_cum": 0.00324,
+   "v_end": 24054.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4054.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-12",
+   "return_month": 0.0,
+   "twr_cum": 0.00324,
+   "v_end": 24054.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4143.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0
+   },
+   "cashflow": 0.0,
+   "gain": 89.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-13",
+   "return_month": 0.0037,
+   "twr_cum": 0.006952,
+   "v_end": 24143.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4032.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0
+   },
+   "cashflow": 0.0,
+   "gain": -111.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-14",
+   "return_month": -0.004598,
+   "twr_cum": 0.002322,
+   "v_end": 24032.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4121.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5294.2
+   },
+   "cashflow": 5150.0,
+   "gain": 233.2,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-15",
+   "return_month": 0.008765,
+   "twr_cum": 0.011107,
+   "v_end": 29415.2
+  },
+  {
+   "by_class": {
+    "ACOES": 4010.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5140.0
+   },
+   "cashflow": 0.0,
+   "gain": -265.2,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-16",
+   "return_month": -0.009016,
+   "twr_cum": 0.001991,
+   "v_end": 29150.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4099.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5242.86
+   },
+   "cashflow": 0.0,
+   "gain": 191.86,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-17",
+   "return_month": 0.006582,
+   "twr_cum": 0.008586,
+   "v_end": 29341.86
+  },
+  {
+   "by_class": {
+    "ACOES": 4099.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5242.86
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-18",
+   "return_month": 0.0,
+   "twr_cum": 0.008586,
+   "v_end": 29341.86
+  },
+  {
+   "by_class": {
+    "ACOES": 4099.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5242.86
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-19",
+   "return_month": 0.0,
+   "twr_cum": 0.008586,
+   "v_end": 29341.86
+  },
+  {
+   "by_class": {
+    "ACOES": 4188.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5345.28
+   },
+   "cashflow": 0.0,
+   "gain": 191.42,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-20",
+   "return_month": 0.006524,
+   "twr_cum": 0.015166,
+   "v_end": 29533.28
+  },
+  {
+   "by_class": {
+    "ACOES": 4077.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5273.04
+   },
+   "cashflow": 0.0,
+   "gain": -183.24,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-21",
+   "return_month": -0.006205,
+   "twr_cum": 0.008868,
+   "v_end": 29350.04
+  },
+  {
+   "by_class": {
+    "ACOES": 4166.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5376.84
+   },
+   "cashflow": 0.0,
+   "gain": 192.8,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-22",
+   "return_month": 0.006569,
+   "twr_cum": 0.015495,
+   "v_end": 29542.84
+  },
+  {
+   "by_class": {
+    "ACOES": 4055.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5221.7
+   },
+   "cashflow": 0.0,
+   "gain": -266.14,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-23",
+   "return_month": -0.009009,
+   "twr_cum": 0.006347,
+   "v_end": 29276.7
+  },
+  {
+   "by_class": {
+    "ACOES": 4144.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5325.12
+   },
+   "cashflow": 0.0,
+   "gain": 192.42,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-24",
+   "return_month": 0.006572,
+   "twr_cum": 0.012961,
+   "v_end": 29469.12
+  },
+  {
+   "by_class": {
+    "ACOES": 4144.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5325.12
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-25",
+   "return_month": 0.0,
+   "twr_cum": 0.012961,
+   "v_end": 29469.12
+  },
+  {
+   "by_class": {
+    "ACOES": 4144.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5325.12
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-26",
+   "return_month": 0.0,
+   "twr_cum": 0.012961,
+   "v_end": 29469.12
+  },
+  {
+   "by_class": {
+    "ACOES": 4233.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5512.42
+   },
+   "cashflow": 0.0,
+   "gain": 276.3,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-27",
+   "return_month": 0.009376,
+   "twr_cum": 0.022458,
+   "v_end": 29745.42
+  },
+  {
+   "by_class": {
+    "ACOES": 4122.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5355.72
+   },
+   "cashflow": 0.0,
+   "gain": -267.7,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-28",
+   "return_month": -0.009,
+   "twr_cum": 0.013256,
+   "v_end": 29477.72
+  },
+  {
+   "by_class": {
+    "ACOES": 4211.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5460.08
+   },
+   "cashflow": 0.0,
+   "gain": 193.36,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-29",
+   "return_month": 0.00656,
+   "twr_cum": 0.019903,
+   "v_end": 29671.08
+  },
+  {
+   "by_class": {
+    "ACOES": 4100.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17000.0,
+    "STOCKS_US": 5304.0
+   },
+   "cashflow": 0.0,
+   "gain": -267.08,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-30",
+   "return_month": -0.009001,
+   "twr_cum": 0.010722,
+   "v_end": 29404.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4189.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5491.34
+   },
+   "cashflow": 0.0,
+   "gain": 426.34,
+   "income": 0.0,
+   "month": "2025-01",
+   "month_end": "2025-01-31",
+   "return_month": 0.014499,
+   "twr_cum": 0.025377,
+   "v_end": 29830.34
+  },
+  {
+   "by_class": {
+    "ACOES": 4189.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5491.34
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-01",
+   "return_month": 0.0,
+   "twr_cum": 0.025377,
+   "v_end": 29830.34
+  },
+  {
+   "by_class": {
+    "ACOES": 4189.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5491.34
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-02",
+   "return_month": 0.0,
+   "twr_cum": 0.025377,
+   "v_end": 29830.34
+  },
+  {
+   "by_class": {
+    "ACOES": 4832.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5596.64
+   },
+   "cashflow": 600.0,
+   "gain": 148.3,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-03",
+   "return_month": 0.004922,
+   "twr_cum": 0.030424,
+   "v_end": 30578.64
+  },
+  {
+   "by_class": {
+    "ACOES": 4708.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5439.0
+   },
+   "cashflow": 0.0,
+   "gain": -281.64,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-04",
+   "return_month": -0.00921,
+   "twr_cum": 0.020934,
+   "v_end": 30297.0
+  },
+  {
+   "by_class": {
+    "ACOES": 4809.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5543.92
+   },
+   "cashflow": 0.0,
+   "gain": 205.92,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-05",
+   "return_month": 0.006797,
+   "twr_cum": 0.027873,
+   "v_end": 30502.92
+  },
+  {
+   "by_class": {
+    "ACOES": 4685.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5469.3
+   },
+   "cashflow": 0.0,
+   "gain": -198.62,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-06",
+   "return_month": -0.006512,
+   "twr_cum": 0.02118,
+   "v_end": 30304.3
+  },
+  {
+   "by_class": {
+    "ACOES": 4786.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5575.6
+   },
+   "cashflow": 0.0,
+   "gain": 207.3,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-07",
+   "return_month": 0.006841,
+   "twr_cum": 0.028165,
+   "v_end": 30511.6
+  },
+  {
+   "by_class": {
+    "ACOES": 4786.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5575.6
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-08",
+   "return_month": 0.0,
+   "twr_cum": 0.028165,
+   "v_end": 30511.6
+  },
+  {
+   "by_class": {
+    "ACOES": 4786.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5575.6
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-09",
+   "return_month": 0.0,
+   "twr_cum": 0.028165,
+   "v_end": 30511.6
+  },
+  {
+   "by_class": {
+    "ACOES": 4887.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5681.46
+   },
+   "cashflow": 0.0,
+   "gain": 206.86,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-10",
+   "return_month": 0.00678,
+   "twr_cum": 0.035136,
+   "v_end": 30718.46
+  },
+  {
+   "by_class": {
+    "ACOES": 4763.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 17150.0,
+    "STOCKS_US": 5522.88
+   },
+   "cashflow": 0.0,
+   "gain": -282.58,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-11",
+   "return_month": -0.009199,
+   "twr_cum": 0.025613,
+   "v_end": 30435.88
+  },
+  {
+   "by_class": {
+    "ACOES": 4864.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5713.8
+   },
+   "cashflow": -2020.0,
+   "gain": 291.92,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-12",
+   "return_month": 0.009921,
+   "twr_cum": 0.035788,
+   "v_end": 28707.8
+  },
+  {
+   "by_class": {
+    "ACOES": 4740.0,
+    "OUTRO": 3000.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5553.6
+   },
+   "cashflow": 0.0,
+   "gain": -284.2,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-13",
+   "return_month": -0.0099,
+   "twr_cum": 0.025534,
+   "v_end": 28423.6
+  },
+  {
+   "by_class": {
+    "ACOES": 4841.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5660.46
+   },
+   "cashflow": 0.0,
+   "gain": 257.86,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-14",
+   "return_month": 0.009072,
+   "twr_cum": 0.034838,
+   "v_end": 28681.46
+  },
+  {
+   "by_class": {
+    "ACOES": 4841.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5660.46
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-15",
+   "return_month": 0.0,
+   "twr_cum": 0.034838,
+   "v_end": 28681.46
+  },
+  {
+   "by_class": {
+    "ACOES": 4841.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5660.46
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-16",
+   "return_month": 0.0,
+   "twr_cum": 0.034838,
+   "v_end": 28681.46
+  },
+  {
+   "by_class": {
+    "ACOES": 4942.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5766.88
+   },
+   "cashflow": 0.0,
+   "gain": 252.42,
+   "income": 45.0,
+   "month": "2025-02",
+   "month_end": "2025-02-17",
+   "return_month": 0.008801,
+   "twr_cum": 0.043945,
+   "v_end": 28888.88
+  },
+  {
+   "by_class": {
+    "ACOES": 4818.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5691.84
+   },
+   "cashflow": 0.0,
+   "gain": -199.04,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-18",
+   "return_month": -0.00689,
+   "twr_cum": 0.036752,
+   "v_end": 28689.84
+  },
+  {
+   "by_class": {
+    "ACOES": 4919.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5799.64
+   },
+   "cashflow": 0.0,
+   "gain": 208.8,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-19",
+   "return_month": 0.007278,
+   "twr_cum": 0.044298,
+   "v_end": 28898.64
+  },
+  {
+   "by_class": {
+    "ACOES": 3710.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5638.5
+   },
+   "cashflow": -1080.0,
+   "gain": -290.14,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-20",
+   "return_month": -0.010231,
+   "twr_cum": 0.033613,
+   "v_end": 27528.5
+  },
+  {
+   "by_class": {
+    "ACOES": 3788.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5745.92
+   },
+   "cashflow": 0.0,
+   "gain": 185.42,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-21",
+   "return_month": 0.006736,
+   "twr_cum": 0.040575,
+   "v_end": 27713.92
+  },
+  {
+   "by_class": {
+    "ACOES": 3788.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5745.92
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-22",
+   "return_month": 0.0,
+   "twr_cum": 0.040575,
+   "v_end": 27713.92
+  },
+  {
+   "by_class": {
+    "ACOES": 3788.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5745.92
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-23",
+   "return_month": 0.0,
+   "twr_cum": 0.040575,
+   "v_end": 27713.92
+  },
+  {
+   "by_class": {
+    "ACOES": 3866.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5940.42
+   },
+   "cashflow": 0.0,
+   "gain": 272.5,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-24",
+   "return_month": 0.009833,
+   "twr_cum": 0.050807,
+   "v_end": 27986.42
+  },
+  {
+   "by_class": {
+    "ACOES": 3769.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5777.72
+   },
+   "cashflow": 0.0,
+   "gain": -259.7,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-25",
+   "return_month": -0.00928,
+   "twr_cum": 0.041056,
+   "v_end": 27726.72
+  },
+  {
+   "by_class": {
+    "ACOES": 3847.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5886.08
+   },
+   "cashflow": 0.0,
+   "gain": 186.36,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-26",
+   "return_month": 0.006721,
+   "twr_cum": 0.048053,
+   "v_end": 27913.08
+  },
+  {
+   "by_class": {
+    "ACOES": 3750.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 15130.0,
+    "STOCKS_US": 5724.0
+   },
+   "cashflow": 0.0,
+   "gain": -259.08,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-27",
+   "return_month": -0.009282,
+   "twr_cum": 0.038326,
+   "v_end": 27654.0
+  },
+  {
+   "by_class": {
+    "ACOES": 3828.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 5918.54
+   },
+   "cashflow": 3000.01,
+   "gain": 412.54,
+   "income": 0.0,
+   "month": "2025-02",
+   "month_end": "2025-02-28",
+   "return_month": 0.01415,
+   "twr_cum": 0.053018,
+   "v_end": 31066.54
+  },
+  {
+   "by_class": {
+    "ACOES": 3828.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 5918.54
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-01",
+   "return_month": 0.0,
+   "twr_cum": 0.053018,
+   "v_end": 31066.54
+  },
+  {
+   "by_class": {
+    "ACOES": 3828.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 5918.54
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-02",
+   "return_month": 0.0,
+   "twr_cum": 0.053018,
+   "v_end": 31066.54
+  },
+  {
+   "by_class": {
+    "ACOES": 3906.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 6027.84
+   },
+   "cashflow": 0.0,
+   "gain": 214.6,
+   "income": 27.3,
+   "month": "2025-03",
+   "month_end": "2025-03-03",
+   "return_month": 0.006908,
+   "twr_cum": 0.060292,
+   "v_end": 31253.84
+  },
+  {
+   "by_class": {
+    "ACOES": 3809.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 5864.2
+   },
+   "cashflow": 0.0,
+   "gain": -260.64,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-04",
+   "return_month": -0.008339,
+   "twr_cum": 0.05145,
+   "v_end": 30993.2
+  },
+  {
+   "by_class": {
+    "ACOES": 3887.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 5973.12
+   },
+   "cashflow": 0.0,
+   "gain": 186.92,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-05",
+   "return_month": 0.006031,
+   "twr_cum": 0.057791,
+   "v_end": 31180.12
+  },
+  {
+   "by_class": {
+    "ACOES": 3790.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 5895.7
+   },
+   "cashflow": 0.0,
+   "gain": -174.42,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-06",
+   "return_month": -0.005594,
+   "twr_cum": 0.051874,
+   "v_end": 31005.7
+  },
+  {
+   "by_class": {
+    "ACOES": 3868.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 6006.0
+   },
+   "cashflow": 0.0,
+   "gain": 188.3,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-07",
+   "return_month": 0.006073,
+   "twr_cum": 0.058262,
+   "v_end": 31194.0
+  },
+  {
+   "by_class": {
+    "ACOES": 3868.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 6006.0
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-08",
+   "return_month": 0.0,
+   "twr_cum": 0.058262,
+   "v_end": 31194.0
+  },
+  {
+   "by_class": {
+    "ACOES": 3868.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 6006.0
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-09",
+   "return_month": 0.0,
+   "twr_cum": 0.058262,
+   "v_end": 31194.0
+  },
+  {
+   "by_class": {
+    "ACOES": 3583.6,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 6115.86
+   },
+   "cashflow": -390.0,
+   "gain": 215.46,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-10",
+   "return_month": 0.006951,
+   "twr_cum": 0.065618,
+   "v_end": 31019.46
+  },
+  {
+   "by_class": {
+    "ACOES": 3494.4,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 18270.0,
+    "STOCKS_US": 5951.28
+   },
+   "cashflow": 0.0,
+   "gain": -253.78,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-11",
+   "return_month": -0.008181,
+   "twr_cum": 0.056899,
+   "v_end": 30765.68
+  },
+  {
+   "by_class": {
+    "ACOES": 3565.2,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6149.4
+   },
+   "cashflow": -4000.0,
+   "gain": 268.92,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-12",
+   "return_month": 0.009349,
+   "twr_cum": 0.06678,
+   "v_end": 27034.6
+  },
+  {
+   "by_class": {
+    "ACOES": 3476.0,
+    "OUTRO": 3050.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 5983.2
+   },
+   "cashflow": 0.0,
+   "gain": -255.4,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-13",
+   "return_month": -0.009447,
+   "twr_cum": 0.056702,
+   "v_end": 26779.2
+  },
+  {
+   "by_class": {
+    "ACOES": 3546.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6094.06
+   },
+   "cashflow": 850.0,
+   "gain": 181.66,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-14",
+   "return_month": 0.006678,
+   "twr_cum": 0.063758,
+   "v_end": 27810.86
+  },
+  {
+   "by_class": {
+    "ACOES": 3546.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6094.06
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-15",
+   "return_month": 0.0,
+   "twr_cum": 0.063758,
+   "v_end": 27810.86
+  },
+  {
+   "by_class": {
+    "ACOES": 3546.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6094.06
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-16",
+   "return_month": 0.0,
+   "twr_cum": 0.063758,
+   "v_end": 27810.86
+  },
+  {
+   "by_class": {
+    "ACOES": 3617.6,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6204.48
+   },
+   "cashflow": 0.0,
+   "gain": 201.22,
+   "income": 20.0,
+   "month": "2025-03",
+   "month_end": "2025-03-17",
+   "return_month": 0.007235,
+   "twr_cum": 0.071455,
+   "v_end": 27992.08
+  },
+  {
+   "by_class": {
+    "ACOES": 3528.4,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6126.64
+   },
+   "cashflow": 0.0,
+   "gain": -167.04,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-18",
+   "return_month": -0.005967,
+   "twr_cum": 0.065061,
+   "v_end": 27825.04
+  },
+  {
+   "by_class": {
+    "ACOES": 3599.2,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6238.44
+   },
+   "cashflow": 0.0,
+   "gain": 182.6,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-19",
+   "return_month": 0.006562,
+   "twr_cum": 0.07205,
+   "v_end": 28007.64
+  },
+  {
+   "by_class": {
+    "ACOES": 3510.0,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6071.3
+   },
+   "cashflow": 0.0,
+   "gain": -256.34,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-20",
+   "return_month": -0.009153,
+   "twr_cum": 0.062238,
+   "v_end": 27751.3
+  },
+  {
+   "by_class": {
+    "ACOES": 3580.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6182.72
+   },
+   "cashflow": 0.0,
+   "gain": 182.22,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-21",
+   "return_month": 0.006566,
+   "twr_cum": 0.069213,
+   "v_end": 27933.52
+  },
+  {
+   "by_class": {
+    "ACOES": 3580.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6182.72
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-22",
+   "return_month": 0.0,
+   "twr_cum": 0.069213,
+   "v_end": 27933.52
+  },
+  {
+   "by_class": {
+    "ACOES": 3580.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6182.72
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-23",
+   "return_month": 0.0,
+   "twr_cum": 0.069213,
+   "v_end": 27933.52
+  },
+  {
+   "by_class": {
+    "ACOES": 3651.6,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6384.42
+   },
+   "cashflow": 0.0,
+   "gain": 272.5,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-24",
+   "return_month": 0.009755,
+   "twr_cum": 0.079644,
+   "v_end": 28206.02
+  },
+  {
+   "by_class": {
+    "ACOES": 3562.4,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6215.72
+   },
+   "cashflow": 0.0,
+   "gain": -257.9,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-25",
+   "return_month": -0.009143,
+   "twr_cum": 0.069772,
+   "v_end": 27948.12
+  },
+  {
+   "by_class": {
+    "ACOES": 3633.2,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6328.08
+   },
+   "cashflow": 0.0,
+   "gain": 183.16,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-26",
+   "return_month": 0.006554,
+   "twr_cum": 0.076783,
+   "v_end": 28131.28
+  },
+  {
+   "by_class": {
+    "ACOES": 3544.0,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6160.0
+   },
+   "cashflow": 0.0,
+   "gain": -257.28,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-27",
+   "return_month": -0.009146,
+   "twr_cum": 0.066935,
+   "v_end": 27874.0
+  },
+  {
+   "by_class": {
+    "ACOES": 3614.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6361.74
+   },
+   "cashflow": 0.0,
+   "gain": 272.54,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-28",
+   "return_month": 0.009778,
+   "twr_cum": 0.077367,
+   "v_end": 28146.54
+  },
+  {
+   "by_class": {
+    "ACOES": 3614.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6361.74
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-29",
+   "return_month": 0.0,
+   "twr_cum": 0.077367,
+   "v_end": 28146.54
+  },
+  {
+   "by_class": {
+    "ACOES": 3614.8,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14270.0,
+    "STOCKS_US": 6361.74
+   },
+   "cashflow": 0.0,
+   "gain": 0.0,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-30",
+   "return_month": 0.0,
+   "twr_cum": 0.077367,
+   "v_end": 28146.54
+  },
+  {
+   "by_class": {
+    "ACOES": 3740.0,
+    "OUTRO": 3900.0,
+    "RENDA_FIXA": 14410.0,
+    "STOCKS_US": 6237.0
+   },
+   "cashflow": 0.0,
+   "gain": 140.46,
+   "income": 0.0,
+   "month": "2025-03",
+   "month_end": "2025-03-31",
+   "return_month": 0.00499,
+   "twr_cum": 0.082744,
+   "v_end": 28287.0
+  }
+ ],
+ "por_classe": {
+  "ACOES": [
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-01",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-02",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-03",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-04",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-05",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {
+     "ACOES": 1028.0
+    },
+    "cashflow": 1000.0,
+    "gain": 28.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-06",
+    "return_month": 0.056,
+    "twr_cum": 0.056,
+    "v_end": 1028.0
+   },
+   {
+    "by_class": {
+     "ACOES": 2001.0
+    },
+    "cashflow": 1000.0,
+    "gain": -27.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-07",
+    "return_month": -0.01767,
+    "twr_cum": 0.03734,
+    "v_end": 2001.0
+   },
+   {
+    "by_class": {
+     "ACOES": 2048.0
+    },
+    "cashflow": 0.0,
+    "gain": 47.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-08",
+    "return_month": 0.023488,
+    "twr_cum": 0.061706,
+    "v_end": 2048.0
+   },
+   {
+    "by_class": {
+     "ACOES": 1995.0
+    },
+    "cashflow": 0.0,
+    "gain": -53.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-09",
+    "return_month": -0.025879,
+    "twr_cum": 0.03423,
+    "v_end": 1995.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4054.0
+    },
+    "cashflow": 2000.0,
+    "gain": 59.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-10",
+    "return_month": 0.019699,
+    "twr_cum": 0.054604,
+    "v_end": 4054.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4054.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-11",
+    "return_month": 0.0,
+    "twr_cum": 0.054604,
+    "v_end": 4054.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4054.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-12",
+    "return_month": 0.0,
+    "twr_cum": 0.054604,
+    "v_end": 4054.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4143.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-13",
+    "return_month": 0.021954,
+    "twr_cum": 0.077756,
+    "v_end": 4143.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4032.0
+    },
+    "cashflow": 0.0,
+    "gain": -111.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-14",
+    "return_month": -0.026792,
+    "twr_cum": 0.048881,
+    "v_end": 4032.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4121.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-15",
+    "return_month": 0.022073,
+    "twr_cum": 0.072033,
+    "v_end": 4121.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4010.0
+    },
+    "cashflow": 0.0,
+    "gain": -111.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-16",
+    "return_month": -0.026935,
+    "twr_cum": 0.043158,
+    "v_end": 4010.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4099.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-17",
+    "return_month": 0.022195,
+    "twr_cum": 0.06631,
+    "v_end": 4099.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4099.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-18",
+    "return_month": 0.0,
+    "twr_cum": 0.06631,
+    "v_end": 4099.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4099.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-19",
+    "return_month": 0.0,
+    "twr_cum": 0.06631,
+    "v_end": 4099.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4188.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-20",
+    "return_month": 0.021713,
+    "twr_cum": 0.089462,
+    "v_end": 4188.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4077.0
+    },
+    "cashflow": 0.0,
+    "gain": -111.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-21",
+    "return_month": -0.026504,
+    "twr_cum": 0.060587,
+    "v_end": 4077.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4166.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-22",
+    "return_month": 0.02183,
+    "twr_cum": 0.083739,
+    "v_end": 4166.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4055.0
+    },
+    "cashflow": 0.0,
+    "gain": -111.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-23",
+    "return_month": -0.026644,
+    "twr_cum": 0.054864,
+    "v_end": 4055.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4144.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-24",
+    "return_month": 0.021948,
+    "twr_cum": 0.078016,
+    "v_end": 4144.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4144.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-25",
+    "return_month": 0.0,
+    "twr_cum": 0.078016,
+    "v_end": 4144.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4144.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-26",
+    "return_month": 0.0,
+    "twr_cum": 0.078016,
+    "v_end": 4144.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4233.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-27",
+    "return_month": 0.021477,
+    "twr_cum": 0.101169,
+    "v_end": 4233.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4122.0
+    },
+    "cashflow": 0.0,
+    "gain": -111.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-28",
+    "return_month": -0.026223,
+    "twr_cum": 0.072293,
+    "v_end": 4122.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4211.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-29",
+    "return_month": 0.021591,
+    "twr_cum": 0.095445,
+    "v_end": 4211.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4100.0
+    },
+    "cashflow": 0.0,
+    "gain": -111.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-30",
+    "return_month": -0.02636,
+    "twr_cum": 0.06657,
+    "v_end": 4100.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4189.0
+    },
+    "cashflow": 0.0,
+    "gain": 89.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-31",
+    "return_month": 0.021707,
+    "twr_cum": 0.089722,
+    "v_end": 4189.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4189.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-01",
+    "return_month": 0.0,
+    "twr_cum": 0.089722,
+    "v_end": 4189.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4189.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-02",
+    "return_month": 0.0,
+    "twr_cum": 0.089722,
+    "v_end": 4189.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4832.0
+    },
+    "cashflow": 600.0,
+    "gain": 43.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-03",
+    "return_month": 0.009579,
+    "twr_cum": 0.100161,
+    "v_end": 4832.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4708.0
+    },
+    "cashflow": 0.0,
+    "gain": -124.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-04",
+    "return_month": -0.025662,
+    "twr_cum": 0.071928,
+    "v_end": 4708.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4809.0
+    },
+    "cashflow": 0.0,
+    "gain": 101.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-05",
+    "return_month": 0.021453,
+    "twr_cum": 0.094924,
+    "v_end": 4809.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4685.0
+    },
+    "cashflow": 0.0,
+    "gain": -124.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-06",
+    "return_month": -0.025785,
+    "twr_cum": 0.066692,
+    "v_end": 4685.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4786.0
+    },
+    "cashflow": 0.0,
+    "gain": 101.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-07",
+    "return_month": 0.021558,
+    "twr_cum": 0.089687,
+    "v_end": 4786.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4786.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-08",
+    "return_month": 0.0,
+    "twr_cum": 0.089687,
+    "v_end": 4786.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4786.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-09",
+    "return_month": 0.0,
+    "twr_cum": 0.089687,
+    "v_end": 4786.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4887.0
+    },
+    "cashflow": 0.0,
+    "gain": 101.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-10",
+    "return_month": 0.021103,
+    "twr_cum": 0.112683,
+    "v_end": 4887.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4763.0
+    },
+    "cashflow": 0.0,
+    "gain": -124.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-11",
+    "return_month": -0.025373,
+    "twr_cum": 0.084451,
+    "v_end": 4763.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4864.0
+    },
+    "cashflow": 0.0,
+    "gain": 101.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-12",
+    "return_month": 0.021205,
+    "twr_cum": 0.107447,
+    "v_end": 4864.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4740.0
+    },
+    "cashflow": 0.0,
+    "gain": -124.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-13",
+    "return_month": -0.025493,
+    "twr_cum": 0.079214,
+    "v_end": 4740.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4841.0
+    },
+    "cashflow": 0.0,
+    "gain": 101.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-14",
+    "return_month": 0.021308,
+    "twr_cum": 0.10221,
+    "v_end": 4841.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4841.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-15",
+    "return_month": 0.0,
+    "twr_cum": 0.10221,
+    "v_end": 4841.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4841.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-16",
+    "return_month": 0.0,
+    "twr_cum": 0.10221,
+    "v_end": 4841.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4942.0
+    },
+    "cashflow": 0.0,
+    "gain": 146.0,
+    "income": 45.0,
+    "month": "2025-02",
+    "month_end": "2025-02-17",
+    "return_month": 0.030159,
+    "twr_cum": 0.135452,
+    "v_end": 4942.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4818.0
+    },
+    "cashflow": 0.0,
+    "gain": -124.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-18",
+    "return_month": -0.025091,
+    "twr_cum": 0.106962,
+    "v_end": 4818.0
+   },
+   {
+    "by_class": {
+     "ACOES": 4919.0
+    },
+    "cashflow": 0.0,
+    "gain": 101.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-19",
+    "return_month": 0.020963,
+    "twr_cum": 0.130167,
+    "v_end": 4919.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3710.0
+    },
+    "cashflow": -1080.0,
+    "gain": -129.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-20",
+    "return_month": -0.029459,
+    "twr_cum": 0.096874,
+    "v_end": 3710.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3788.0
+    },
+    "cashflow": 0.0,
+    "gain": 78.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-21",
+    "return_month": 0.021024,
+    "twr_cum": 0.119935,
+    "v_end": 3788.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3788.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-22",
+    "return_month": 0.0,
+    "twr_cum": 0.119935,
+    "v_end": 3788.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3788.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-23",
+    "return_month": 0.0,
+    "twr_cum": 0.119935,
+    "v_end": 3788.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3866.0
+    },
+    "cashflow": 0.0,
+    "gain": 78.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-24",
+    "return_month": 0.020591,
+    "twr_cum": 0.142996,
+    "v_end": 3866.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3769.0
+    },
+    "cashflow": 0.0,
+    "gain": -97.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-25",
+    "return_month": -0.025091,
+    "twr_cum": 0.114317,
+    "v_end": 3769.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3847.0
+    },
+    "cashflow": 0.0,
+    "gain": 78.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-26",
+    "return_month": 0.020695,
+    "twr_cum": 0.137378,
+    "v_end": 3847.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3750.0
+    },
+    "cashflow": 0.0,
+    "gain": -97.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-27",
+    "return_month": -0.025214,
+    "twr_cum": 0.1087,
+    "v_end": 3750.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3828.0
+    },
+    "cashflow": 0.0,
+    "gain": 78.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-28",
+    "return_month": 0.0208,
+    "twr_cum": 0.131761,
+    "v_end": 3828.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3828.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-01",
+    "return_month": 0.0,
+    "twr_cum": 0.131761,
+    "v_end": 3828.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3828.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-02",
+    "return_month": 0.0,
+    "twr_cum": 0.131761,
+    "v_end": 3828.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3906.0
+    },
+    "cashflow": 0.0,
+    "gain": 78.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-03",
+    "return_month": 0.020376,
+    "twr_cum": 0.154822,
+    "v_end": 3906.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3809.0
+    },
+    "cashflow": 0.0,
+    "gain": -97.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-04",
+    "return_month": -0.024834,
+    "twr_cum": 0.126144,
+    "v_end": 3809.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3887.0
+    },
+    "cashflow": 0.0,
+    "gain": 78.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-05",
+    "return_month": 0.020478,
+    "twr_cum": 0.149205,
+    "v_end": 3887.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3790.0
+    },
+    "cashflow": 0.0,
+    "gain": -97.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-06",
+    "return_month": -0.024955,
+    "twr_cum": 0.120526,
+    "v_end": 3790.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3868.0
+    },
+    "cashflow": 0.0,
+    "gain": 78.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-07",
+    "return_month": 0.02058,
+    "twr_cum": 0.143587,
+    "v_end": 3868.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3868.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-08",
+    "return_month": 0.0,
+    "twr_cum": 0.143587,
+    "v_end": 3868.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3868.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-09",
+    "return_month": 0.0,
+    "twr_cum": 0.143587,
+    "v_end": 3868.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3583.6
+    },
+    "cashflow": -390.0,
+    "gain": 105.6,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-10",
+    "return_month": 0.02875,
+    "twr_cum": 0.176466,
+    "v_end": 3583.6
+   },
+   {
+    "by_class": {
+     "ACOES": 3494.4
+    },
+    "cashflow": 0.0,
+    "gain": -89.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-11",
+    "return_month": -0.024891,
+    "twr_cum": 0.147182,
+    "v_end": 3494.4
+   },
+   {
+    "by_class": {
+     "ACOES": 3565.2
+    },
+    "cashflow": 0.0,
+    "gain": 70.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-12",
+    "return_month": 0.020261,
+    "twr_cum": 0.170425,
+    "v_end": 3565.2
+   },
+   {
+    "by_class": {
+     "ACOES": 3476.0
+    },
+    "cashflow": 0.0,
+    "gain": -89.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-13",
+    "return_month": -0.02502,
+    "twr_cum": 0.141141,
+    "v_end": 3476.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3546.8
+    },
+    "cashflow": 0.0,
+    "gain": 70.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-14",
+    "return_month": 0.020368,
+    "twr_cum": 0.164384,
+    "v_end": 3546.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3546.8
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-15",
+    "return_month": 0.0,
+    "twr_cum": 0.164384,
+    "v_end": 3546.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3546.8
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-16",
+    "return_month": 0.0,
+    "twr_cum": 0.164384,
+    "v_end": 3546.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3617.6
+    },
+    "cashflow": 0.0,
+    "gain": 90.8,
+    "income": 20.0,
+    "month": "2025-03",
+    "month_end": "2025-03-17",
+    "return_month": 0.025601,
+    "twr_cum": 0.194193,
+    "v_end": 3617.6
+   },
+   {
+    "by_class": {
+     "ACOES": 3528.4
+    },
+    "cashflow": 0.0,
+    "gain": -89.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-18",
+    "return_month": -0.024657,
+    "twr_cum": 0.164748,
+    "v_end": 3528.4
+   },
+   {
+    "by_class": {
+     "ACOES": 3599.2
+    },
+    "cashflow": 0.0,
+    "gain": 70.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-19",
+    "return_month": 0.020066,
+    "twr_cum": 0.188119,
+    "v_end": 3599.2
+   },
+   {
+    "by_class": {
+     "ACOES": 3510.0
+    },
+    "cashflow": 0.0,
+    "gain": -89.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-20",
+    "return_month": -0.024783,
+    "twr_cum": 0.158674,
+    "v_end": 3510.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3580.8
+    },
+    "cashflow": 0.0,
+    "gain": 70.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-21",
+    "return_month": 0.020171,
+    "twr_cum": 0.182045,
+    "v_end": 3580.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3580.8
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-22",
+    "return_month": 0.0,
+    "twr_cum": 0.182045,
+    "v_end": 3580.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3580.8
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-23",
+    "return_month": 0.0,
+    "twr_cum": 0.182045,
+    "v_end": 3580.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3651.6
+    },
+    "cashflow": 0.0,
+    "gain": 70.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-24",
+    "return_month": 0.019772,
+    "twr_cum": 0.205417,
+    "v_end": 3651.6
+   },
+   {
+    "by_class": {
+     "ACOES": 3562.4
+    },
+    "cashflow": 0.0,
+    "gain": -89.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-25",
+    "return_month": -0.024428,
+    "twr_cum": 0.175971,
+    "v_end": 3562.4
+   },
+   {
+    "by_class": {
+     "ACOES": 3633.2
+    },
+    "cashflow": 0.0,
+    "gain": 70.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-26",
+    "return_month": 0.019874,
+    "twr_cum": 0.199343,
+    "v_end": 3633.2
+   },
+   {
+    "by_class": {
+     "ACOES": 3544.0
+    },
+    "cashflow": 0.0,
+    "gain": -89.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-27",
+    "return_month": -0.024551,
+    "twr_cum": 0.169898,
+    "v_end": 3544.0
+   },
+   {
+    "by_class": {
+     "ACOES": 3614.8
+    },
+    "cashflow": 0.0,
+    "gain": 70.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-28",
+    "return_month": 0.019977,
+    "twr_cum": 0.193269,
+    "v_end": 3614.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3614.8
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-29",
+    "return_month": 0.0,
+    "twr_cum": 0.193269,
+    "v_end": 3614.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3614.8
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-30",
+    "return_month": 0.0,
+    "twr_cum": 0.193269,
+    "v_end": 3614.8
+   },
+   {
+    "by_class": {
+     "ACOES": 3740.0
+    },
+    "cashflow": 0.0,
+    "gain": 125.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-31",
+    "return_month": 0.034635,
+    "twr_cum": 0.234598,
+    "v_end": 3740.0
+   }
+  ],
+  "OUTRO": [
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-01",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 3000.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-02",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-03",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-04",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-05",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-06",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-07",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-08",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-09",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-10",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-11",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-12",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-13",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-14",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-15",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-16",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-17",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-18",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-19",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-20",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-21",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-22",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-23",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-24",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-25",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-26",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-27",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-28",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-29",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-30",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-31",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-01",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-02",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-03",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-04",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-05",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-06",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-07",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-08",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-09",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-10",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-11",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-12",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-13",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 3000.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 50.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-14",
+    "return_month": 0.016667,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-15",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-16",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-17",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-18",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-19",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-20",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-21",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-22",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-23",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-24",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-25",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-26",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-27",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-28",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-01",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-02",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-03",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-04",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-05",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-06",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-07",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-08",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-09",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-10",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-11",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-12",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3050.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-13",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3050.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 850.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-14",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-15",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-16",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-17",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-18",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-19",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-20",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-21",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-22",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-23",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-24",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-25",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-26",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-27",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-28",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-29",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-30",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   },
+   {
+    "by_class": {
+     "OUTRO": 3900.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-31",
+    "return_month": 0.0,
+    "twr_cum": 0.016667,
+    "v_end": 3900.0
+   }
+  ],
+  "RENDA_FIXA": [
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-01",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 7000.0
+    },
+    "cashflow": 7000.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-02",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 7000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 7000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-03",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 7000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 7000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-04",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 7000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 7000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-05",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 7000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 7000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-06",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 7000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 7000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-07",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 7000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 10000.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-08",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-09",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-10",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-11",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-12",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-13",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-14",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-15",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-16",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-17",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-18",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-19",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-20",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-21",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-22",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-23",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-24",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-25",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-26",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-27",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-28",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-29",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17000.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-30",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 17000.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 150.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-31",
+    "return_month": 0.008824,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-01",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-02",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-03",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-04",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-05",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-06",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-07",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-08",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-09",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-10",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 17150.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-11",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 17150.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": -2020.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-12",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-13",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-14",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-15",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-16",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-17",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-18",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-19",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-20",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-21",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-22",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-23",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-24",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-25",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-26",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 15130.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-27",
+    "return_month": 0.0,
+    "twr_cum": 0.008824,
+    "v_end": 15130.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 3000.01,
+    "gain": 139.99,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-28",
+    "return_month": 0.008418,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-01",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-02",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-03",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-04",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-05",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-06",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-07",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-08",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-09",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-10",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 18270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-11",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 18270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": -4000.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-12",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-13",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-14",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-15",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-16",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-17",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-18",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-19",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-20",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-21",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-22",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-23",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-24",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-25",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-26",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-27",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-28",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-29",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14270.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-30",
+    "return_month": 0.0,
+    "twr_cum": 0.017316,
+    "v_end": 14270.0
+   },
+   {
+    "by_class": {
+     "RENDA_FIXA": 14410.0
+    },
+    "cashflow": 0.0,
+    "gain": 140.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-31",
+    "return_month": 0.009811,
+    "twr_cum": 0.027297,
+    "v_end": 14410.0
+   }
+  ],
+  "STOCKS_US": [
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-01",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-02",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-03",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-04",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-05",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-06",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-07",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-08",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-09",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-10",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-11",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-12",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-13",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {},
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-14",
+    "return_month": 0.0,
+    "twr_cum": 0.0,
+    "v_end": 0.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5294.2
+    },
+    "cashflow": 5150.0,
+    "gain": 144.2,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-15",
+    "return_month": 0.056,
+    "twr_cum": 0.056,
+    "v_end": 5294.2
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5140.0
+    },
+    "cashflow": 0.0,
+    "gain": -154.2,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-16",
+    "return_month": -0.029126,
+    "twr_cum": 0.025243,
+    "v_end": 5140.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5242.86
+    },
+    "cashflow": 0.0,
+    "gain": 102.86,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-17",
+    "return_month": 0.020012,
+    "twr_cum": 0.04576,
+    "v_end": 5242.86
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5242.86
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-18",
+    "return_month": 0.0,
+    "twr_cum": 0.04576,
+    "v_end": 5242.86
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5242.86
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-19",
+    "return_month": 0.0,
+    "twr_cum": 0.04576,
+    "v_end": 5242.86
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5345.28
+    },
+    "cashflow": 0.0,
+    "gain": 102.42,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-20",
+    "return_month": 0.019535,
+    "twr_cum": 0.066189,
+    "v_end": 5345.28
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5273.04
+    },
+    "cashflow": 0.0,
+    "gain": -72.24,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-21",
+    "return_month": -0.013515,
+    "twr_cum": 0.051779,
+    "v_end": 5273.04
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5376.84
+    },
+    "cashflow": 0.0,
+    "gain": 103.8,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-22",
+    "return_month": 0.019685,
+    "twr_cum": 0.072484,
+    "v_end": 5376.84
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5221.7
+    },
+    "cashflow": 0.0,
+    "gain": -155.14,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-23",
+    "return_month": -0.028853,
+    "twr_cum": 0.041539,
+    "v_end": 5221.7
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5325.12
+    },
+    "cashflow": 0.0,
+    "gain": 103.42,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-24",
+    "return_month": 0.019806,
+    "twr_cum": 0.062167,
+    "v_end": 5325.12
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5325.12
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-25",
+    "return_month": 0.0,
+    "twr_cum": 0.062167,
+    "v_end": 5325.12
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5325.12
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-26",
+    "return_month": 0.0,
+    "twr_cum": 0.062167,
+    "v_end": 5325.12
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5512.42
+    },
+    "cashflow": 0.0,
+    "gain": 187.3,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-27",
+    "return_month": 0.035173,
+    "twr_cum": 0.099527,
+    "v_end": 5512.42
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5355.72
+    },
+    "cashflow": 0.0,
+    "gain": -156.7,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-28",
+    "return_month": -0.028427,
+    "twr_cum": 0.068271,
+    "v_end": 5355.72
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5460.08
+    },
+    "cashflow": 0.0,
+    "gain": 104.36,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-29",
+    "return_month": 0.019486,
+    "twr_cum": 0.089087,
+    "v_end": 5460.08
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5304.0
+    },
+    "cashflow": 0.0,
+    "gain": -156.08,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-30",
+    "return_month": -0.028586,
+    "twr_cum": 0.057955,
+    "v_end": 5304.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5491.34
+    },
+    "cashflow": 0.0,
+    "gain": 187.34,
+    "income": 0.0,
+    "month": "2025-01",
+    "month_end": "2025-01-31",
+    "return_month": 0.035321,
+    "twr_cum": 0.095322,
+    "v_end": 5491.34
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5491.34
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-01",
+    "return_month": 0.0,
+    "twr_cum": 0.095322,
+    "v_end": 5491.34
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5491.34
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-02",
+    "return_month": 0.0,
+    "twr_cum": 0.095322,
+    "v_end": 5491.34
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5596.64
+    },
+    "cashflow": 0.0,
+    "gain": 105.3,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-03",
+    "return_month": 0.019176,
+    "twr_cum": 0.116326,
+    "v_end": 5596.64
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5439.0
+    },
+    "cashflow": 0.0,
+    "gain": -157.64,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-04",
+    "return_month": -0.028167,
+    "twr_cum": 0.084882,
+    "v_end": 5439.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5543.92
+    },
+    "cashflow": 0.0,
+    "gain": 104.92,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-05",
+    "return_month": 0.01929,
+    "twr_cum": 0.10581,
+    "v_end": 5543.92
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5469.3
+    },
+    "cashflow": 0.0,
+    "gain": -74.62,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-06",
+    "return_month": -0.01346,
+    "twr_cum": 0.090926,
+    "v_end": 5469.3
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5575.6
+    },
+    "cashflow": 0.0,
+    "gain": 106.3,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-07",
+    "return_month": 0.019436,
+    "twr_cum": 0.112129,
+    "v_end": 5575.6
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5575.6
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-08",
+    "return_month": 0.0,
+    "twr_cum": 0.112129,
+    "v_end": 5575.6
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5575.6
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-09",
+    "return_month": 0.0,
+    "twr_cum": 0.112129,
+    "v_end": 5575.6
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5681.46
+    },
+    "cashflow": 0.0,
+    "gain": 105.86,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-10",
+    "return_month": 0.018986,
+    "twr_cum": 0.133244,
+    "v_end": 5681.46
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5522.88
+    },
+    "cashflow": 0.0,
+    "gain": -158.58,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-11",
+    "return_month": -0.027912,
+    "twr_cum": 0.101613,
+    "v_end": 5522.88
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5713.8
+    },
+    "cashflow": 0.0,
+    "gain": 190.92,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-12",
+    "return_month": 0.034569,
+    "twr_cum": 0.139695,
+    "v_end": 5713.8
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5553.6
+    },
+    "cashflow": 0.0,
+    "gain": -160.2,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-13",
+    "return_month": -0.028037,
+    "twr_cum": 0.107741,
+    "v_end": 5553.6
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5660.46
+    },
+    "cashflow": 0.0,
+    "gain": 106.86,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-14",
+    "return_month": 0.019242,
+    "twr_cum": 0.129056,
+    "v_end": 5660.46
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5660.46
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-15",
+    "return_month": 0.0,
+    "twr_cum": 0.129056,
+    "v_end": 5660.46
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5660.46
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-16",
+    "return_month": 0.0,
+    "twr_cum": 0.129056,
+    "v_end": 5660.46
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5766.88
+    },
+    "cashflow": 0.0,
+    "gain": 106.42,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-17",
+    "return_month": 0.018801,
+    "twr_cum": 0.150282,
+    "v_end": 5766.88
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5691.84
+    },
+    "cashflow": 0.0,
+    "gain": -75.04,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-18",
+    "return_month": -0.013012,
+    "twr_cum": 0.135315,
+    "v_end": 5691.84
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5799.64
+    },
+    "cashflow": 0.0,
+    "gain": 107.8,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-19",
+    "return_month": 0.018939,
+    "twr_cum": 0.156817,
+    "v_end": 5799.64
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5638.5
+    },
+    "cashflow": 0.0,
+    "gain": -161.14,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-20",
+    "return_month": -0.027784,
+    "twr_cum": 0.124675,
+    "v_end": 5638.5
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5745.92
+    },
+    "cashflow": 0.0,
+    "gain": 107.42,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-21",
+    "return_month": 0.019051,
+    "twr_cum": 0.146102,
+    "v_end": 5745.92
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5745.92
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-22",
+    "return_month": 0.0,
+    "twr_cum": 0.146102,
+    "v_end": 5745.92
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5745.92
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-23",
+    "return_month": 0.0,
+    "twr_cum": 0.146102,
+    "v_end": 5745.92
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5940.42
+    },
+    "cashflow": 0.0,
+    "gain": 194.5,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-24",
+    "return_month": 0.03385,
+    "twr_cum": 0.184897,
+    "v_end": 5940.42
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5777.72
+    },
+    "cashflow": 0.0,
+    "gain": -162.7,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-25",
+    "return_month": -0.027389,
+    "twr_cum": 0.152445,
+    "v_end": 5777.72
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5886.08
+    },
+    "cashflow": 0.0,
+    "gain": 108.36,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-26",
+    "return_month": 0.018755,
+    "twr_cum": 0.174058,
+    "v_end": 5886.08
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5724.0
+    },
+    "cashflow": 0.0,
+    "gain": -162.08,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-27",
+    "return_month": -0.027536,
+    "twr_cum": 0.141729,
+    "v_end": 5724.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5918.54
+    },
+    "cashflow": 0.0,
+    "gain": 194.54,
+    "income": 0.0,
+    "month": "2025-02",
+    "month_end": "2025-02-28",
+    "return_month": 0.033987,
+    "twr_cum": 0.180533,
+    "v_end": 5918.54
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5918.54
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-01",
+    "return_month": 0.0,
+    "twr_cum": 0.180533,
+    "v_end": 5918.54
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5918.54
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-02",
+    "return_month": 0.0,
+    "twr_cum": 0.180533,
+    "v_end": 5918.54
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6027.84
+    },
+    "cashflow": 0.0,
+    "gain": 136.6,
+    "income": 27.3,
+    "month": "2025-03",
+    "month_end": "2025-03-03",
+    "return_month": 0.02308,
+    "twr_cum": 0.20778,
+    "v_end": 6027.84
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5864.2
+    },
+    "cashflow": 0.0,
+    "gain": -163.64,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-04",
+    "return_month": -0.027147,
+    "twr_cum": 0.174992,
+    "v_end": 5864.2
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5973.12
+    },
+    "cashflow": 0.0,
+    "gain": 108.92,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-05",
+    "return_month": 0.018574,
+    "twr_cum": 0.196816,
+    "v_end": 5973.12
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5895.7
+    },
+    "cashflow": 0.0,
+    "gain": -77.42,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-06",
+    "return_month": -0.012961,
+    "twr_cum": 0.181303,
+    "v_end": 5895.7
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6006.0
+    },
+    "cashflow": 0.0,
+    "gain": 110.3,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-07",
+    "return_month": 0.018709,
+    "twr_cum": 0.203404,
+    "v_end": 6006.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6006.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-08",
+    "return_month": 0.0,
+    "twr_cum": 0.203404,
+    "v_end": 6006.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6006.0
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-09",
+    "return_month": 0.0,
+    "twr_cum": 0.203404,
+    "v_end": 6006.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6115.86
+    },
+    "cashflow": 0.0,
+    "gain": 109.86,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-10",
+    "return_month": 0.018292,
+    "twr_cum": 0.225416,
+    "v_end": 6115.86
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5951.28
+    },
+    "cashflow": 0.0,
+    "gain": -164.58,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-11",
+    "return_month": -0.02691,
+    "twr_cum": 0.19244,
+    "v_end": 5951.28
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6149.4
+    },
+    "cashflow": 0.0,
+    "gain": 198.12,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-12",
+    "return_month": 0.03329,
+    "twr_cum": 0.232136,
+    "v_end": 6149.4
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 5983.2
+    },
+    "cashflow": 0.0,
+    "gain": -166.2,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-13",
+    "return_month": -0.027027,
+    "twr_cum": 0.198835,
+    "v_end": 5983.2
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6094.06
+    },
+    "cashflow": 0.0,
+    "gain": 110.86,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-14",
+    "return_month": 0.018529,
+    "twr_cum": 0.221048,
+    "v_end": 6094.06
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6094.06
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-15",
+    "return_month": 0.0,
+    "twr_cum": 0.221048,
+    "v_end": 6094.06
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6094.06
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-16",
+    "return_month": 0.0,
+    "twr_cum": 0.221048,
+    "v_end": 6094.06
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6204.48
+    },
+    "cashflow": 0.0,
+    "gain": 110.42,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-17",
+    "return_month": 0.018119,
+    "twr_cum": 0.243173,
+    "v_end": 6204.48
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6126.64
+    },
+    "cashflow": 0.0,
+    "gain": -77.84,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-18",
+    "return_month": -0.012546,
+    "twr_cum": 0.227576,
+    "v_end": 6126.64
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6238.44
+    },
+    "cashflow": 0.0,
+    "gain": 111.8,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-19",
+    "return_month": 0.018248,
+    "twr_cum": 0.249977,
+    "v_end": 6238.44
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6071.3
+    },
+    "cashflow": 0.0,
+    "gain": -167.14,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-20",
+    "return_month": -0.026792,
+    "twr_cum": 0.216488,
+    "v_end": 6071.3
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6182.72
+    },
+    "cashflow": 0.0,
+    "gain": 111.42,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-21",
+    "return_month": 0.018352,
+    "twr_cum": 0.238813,
+    "v_end": 6182.72
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6182.72
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-22",
+    "return_month": 0.0,
+    "twr_cum": 0.238813,
+    "v_end": 6182.72
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6182.72
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-23",
+    "return_month": 0.0,
+    "twr_cum": 0.238813,
+    "v_end": 6182.72
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6384.42
+    },
+    "cashflow": 0.0,
+    "gain": 201.7,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-24",
+    "return_month": 0.032623,
+    "twr_cum": 0.279227,
+    "v_end": 6384.42
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6215.72
+    },
+    "cashflow": 0.0,
+    "gain": -168.7,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-25",
+    "return_month": -0.026424,
+    "twr_cum": 0.245425,
+    "v_end": 6215.72
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6328.08
+    },
+    "cashflow": 0.0,
+    "gain": 112.36,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-26",
+    "return_month": 0.018077,
+    "twr_cum": 0.267938,
+    "v_end": 6328.08
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6160.0
+    },
+    "cashflow": 0.0,
+    "gain": -168.08,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-27",
+    "return_month": -0.026561,
+    "twr_cum": 0.23426,
+    "v_end": 6160.0
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6361.74
+    },
+    "cashflow": 0.0,
+    "gain": 201.74,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-28",
+    "return_month": 0.03275,
+    "twr_cum": 0.274682,
+    "v_end": 6361.74
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6361.74
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-29",
+    "return_month": 0.0,
+    "twr_cum": 0.274682,
+    "v_end": 6361.74
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6361.74
+    },
+    "cashflow": 0.0,
+    "gain": 0.0,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-30",
+    "return_month": 0.0,
+    "twr_cum": 0.274682,
+    "v_end": 6361.74
+   },
+   {
+    "by_class": {
+     "STOCKS_US": 6237.0
+    },
+    "cashflow": 0.0,
+    "gain": -124.74,
+    "income": 0.0,
+    "month": "2025-03",
+    "month_end": "2025-03-31",
+    "return_month": -0.019608,
+    "twr_cum": 0.249689,
+    "v_end": 6237.0
+   }
+  ]
+ }
+}
